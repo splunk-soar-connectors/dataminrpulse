@@ -1,4 +1,6 @@
-<!-- File: dataminrpulse_get_alert_details_v4.html
+{% extends "widgets/widget_template.html" %}
+{% comment %}
+ File: dataminrpulse_get_alert_details_v4.html
 Copyright (c) 2023-2026 Dataminr
 
 This unpublished material is proprietary to Dataminr.
@@ -17,8 +19,8 @@ You may obtain a copy of the License at
 Unless required by applicable law or agreed to in writing, software distributed under
 the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
 either express or implied. See the License for the specific language governing permissions
-and limitations under the License. -->
-{% extends 'widgets/widget_template.html' %}
+and limitations under the License.
+{% endcomment %}
 {% load custom_template %}
 {% block custom_title_prop %}
   {% if title_logo %}
@@ -1762,7 +1764,8 @@ and limitations under the License. -->
                               {% if brief.timestamp %}{{ brief.timestamp|slice:":10" }} {{ brief.timestamp|slice:"11:19" }}{% endif %}
                             </div>
                             <div class="live-brief-content" id="liveBriefContent">{{ brief.summary }}</div>
-                            <button class="show-more-btn"
+                            <button type="submit"
+                                    class="show-more-btn"
                                     id="showMoreBtn"
                                     onclick="toggleLiveBrief()"
                                     style="display: none">Show more</button>
@@ -1838,602 +1841,608 @@ and limitations under the License. -->
                         </div>
                       {% endif %}
                     </div>
-                  {% endif %}
-                  <div class="alert-title" id="alertTitle">{{ alert_data.headline|default:"No headline available" }}</div>
-                  <!-- Public Post Link Section -->
-                  {% if alert_data.publicPost and alert_data.publicPost.href %}
-                    <div class="public-post-section">
-                      <a href="{{ alert_data.publicPost.href }}"
-                         target="_blank"
-                         rel="noopener noreferrer"
-                         class="public-post-link">
-                        <svg width="16"
-                             height="16"
-                             viewBox="0 0 16 16"
-                             fill="none"
-                             xmlns="http://www.w3.org/2000/svg">
-                          <path d="M12 8.5V12.5C12 13.0523 11.5523 13.5 11 13.5H3.5C2.94772 13.5 2.5 13.0523 2.5 12.5V5C2.5 4.44772 2.94772 4 3.5 4H7.5M10 2.5H13.5M13.5 2.5V6M13.5 2.5L8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        View Public Post
-                      </a>
+                {% endif %}
+                <div class="alert-title" id="alertTitle">{{ alert_data.headline|default:"No headline available" }}</div>
+                <!-- Public Post Link Section -->
+                {% if alert_data.publicPost and alert_data.publicPost.href %}
+                  <div class="public-post-section">
+                    <a href="{{ alert_data.publicPost.href }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="public-post-link">
+                      <svg width="16"
+                           height="16"
+                           viewBox="0 0 16 16"
+                           fill="none"
+                           xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 8.5V12.5C12 13.0523 11.5523 13.5 11 13.5H3.5C2.94772 13.5 2.5 13.0523 2.5 12.5V5C2.5 4.44772 2.94772 4 3.5 4H7.5M10 2.5H13.5M13.5 2.5V6M13.5 2.5L8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      View Public Post
+                    </a>
+                  </div>
+                {% endif %}
+                <!-- Alert Metadata Section -->
+                {% if alert_data.metadata and alert_data.metadata.0.cyber %}
+                  <div class="alert-metadata" id="alertMetadata">
+                    <div class="metadata-title">Alert Metadata</div>
+                    <!-- URL Section -->
+                    {% if alert_data.metadata.0.cyber.URL %}
+                      <div class="metadata-section">
+                        <div class="section-header" onclick="toggleMetadataSection('url-section')">
+                          <h3>URL</h3>
+                          <span class="dropdown-icon">▼</span>
+                        </div>
+                        <div id="url-section" class="url-list">
+                          {% for url in alert_data.metadata.0.cyber.URL %}
+                            <div class="url-item">
+                              {% if url.name %}
+                                {{ url.name }}
+                              {% else %}
+                                {{ url }}
+                              {% endif %}
+                            </div>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    {% endif %}
+                    <!-- Threat Actor Section -->
+                    {% if alert_data.metadata.0.cyber.threatActors %}
+                      <div class="metadata-section">
+                        <div class="section-header"
+                             onclick="toggleMetadataSection('threat-actor-section')">
+                          <h3>Threat Actor</h3>
+                          <span class="dropdown-icon">▼</span>
+                        </div>
+                        <div id="threat-actor-section">
+                          <table class="metadata-table">
+                            <thead>
+                              <tr>
+                                <th>Threat Actor</th>
+                                <th>Country of origin</th>
+                                <th>Type</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {% for actor in alert_data.metadata.0.cyber.threatActors %}
+                                <tr>
+                                  <td>
+                                    <a href="#"
+                                       class="cve-link entity-clickable"
+                                       onclick="openEntityByName('{{ actor.name|escapejs }}', event)">{{ actor.name }}</a>
+                                  </td>
+                                  <td>
+                                    {% if actor.countryOfOrigin %}
+                                      {{ actor.countryOfOrigin }}
+                                    {% else %}
+                                      -
+                                    {% endif %}
+                                  </td>
+                                  <td>{{ actor.type|default:"-" }}</td>
+                                </tr>
+                              {% endfor %}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    {% endif %}
+                    <!-- Malware Section -->
+                    {% if alert_data.metadata.0.cyber.malware %}
+                      <div class="metadata-section">
+                        <div class="section-header"
+                             onclick="toggleMetadataSection('malware-section')">
+                          <h3>Malware</h3>
+                          <span class="dropdown-icon">▼</span>
+                        </div>
+                        <div id="malware-section">
+                          <table class="metadata-table">
+                            <thead>
+                              <tr>
+                                <th>Malware</th>
+                                <th>Affected Operating System</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {% for malware in alert_data.metadata.0.cyber.malware %}
+                                <tr>
+                                  <td>
+                                    <span class="malware-name entity-clickable"
+                                          onclick="openEntityByName('{{ malware.name|escapejs }}', event)">{{ malware.name }}</span>
+                                  </td>
+                                  <td>
+                                    {% for os in malware.affectedOperatingSystems %}
+                                      {% if os == "win" %}
+                                        Windows
+                                      {% elif os == "linux" %}
+                                        Linux
+                                      {% elif os == "mac" %}
+                                        macOS
+                                      {% else %}
+                                        {{ os|title }}
+                                      {% endif %}
+                                      {% if not forloop.last %},{% endif %}
+                                    {% endfor %}
+                                  </td>
+                                </tr>
+                              {% endfor %}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    {% endif %}
+                    <!-- Vulnerability Section -->
+                    {% if alert_data.metadata.0.cyber.vulnerabilities %}
+                      <div class="metadata-section">
+                        <div class="section-header"
+                             onclick="toggleMetadataSection('vulnerability-section')">
+                          <h3>Vulnerability</h3>
+                          <span class="dropdown-icon">▼</span>
+                        </div>
+                        <div id="vulnerability-section">
+                          <table class="metadata-table" id="vulnerabilityTable">
+                            <thead>
+                              <tr>
+                                <th class="sortable-header">Vulnerability</th>
+                                <th class="sortable-header" onclick="sortVulnerabilityTable(1, 'number')">
+                                  CVSS score
+                                  <span class="sort-icon">
+                                    <svg width="12" height="12">
+                                      <use href="#sort-arrow-icon" />
+                                    </svg>
+                                  </span>
+                                </th>
+                                <th class="sortable-header"
+                                    onclick="sortVulnerabilityTable(2, 'severity')">
+                                  Severity
+                                  <span class="sort-icon">
+                                    <svg width="12" height="12">
+                                      <use href="#sort-arrow-icon" />
+                                    </svg>
+                                  </span>
+                                </th>
+                                <th class="sortable-header" onclick="sortVulnerabilityTable(3, 'number')">
+                                  EPSS score
+                                  <span class="sort-icon">
+                                    <svg width="12" height="12">
+                                      <use href="#sort-arrow-icon" />
+                                    </svg>
+                                  </span>
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody id="vulnerabilityTableBody">
+                              {% for vuln in alert_data.metadata.0.cyber.vulnerabilities %}
+                                <tr>
+                                  <td>
+                                    <a href="#"
+                                       class="cve-link entity-clickable"
+                                       onclick="openEntityByName('{{ vuln.id|escapejs }}', event)">{{ vuln.id }}</a>
+                                  </td>
+                                  <td data-sort-value="{{ vuln.cvss|default:0 }}">
+                                    {% if vuln.cvss and vuln.cvss != 0 %}
+                                      {{ vuln.cvss|floatformat:1 }}
+                                    {% else %}
+                                      -
+                                    {% endif %}
+                                  </td>
+                                  <td data-sort-value="{% if vuln.cvss >= 9.0 %}4{% elif vuln.cvss >= 7.0 %}3{% elif vuln.cvss >= 4.0 %}2{% else %}1{% endif %}">
+                                    {% if vuln.cvss >= 9.0 %}
+                                      <span class="severity-badge severity-critical">Critical</span>
+                                    {% elif vuln.cvss >= 7.0 %}
+                                      <span class="severity-badge severity-high">High</span>
+                                    {% elif vuln.cvss >= 4.0 %}
+                                      <span class="severity-badge severity-medium">Medium</span>
+                                    {% else %}
+                                      <span class="severity-badge severity-low">Low</span>
+                                    {% endif %}
+                                  </td>
+                                  <td data-sort-value="{{ vuln.epssScore|default:0 }}">
+                                    {% if vuln.epssScore and vuln.epssScore != 0 %}
+                                      {{ vuln.epssScore|floatformat:1 }}%
+                                    {% else %}
+                                      -
+                                    {% endif %}
+                                  </td>
+                                </tr>
+                              {% endfor %}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+                <!-- Location Section -->
+                {% if alert_data.estimatedEventLocation %}
+                  <div class="location-section">
+                    <div class="location-header">
+                      <svg class="location-icon"
+                           viewBox="0 0 24 24"
+                           fill="none"
+                           xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 10C21 17 12 23 12 23S3 17 3 10C3 5.02944 7.02944 1 12 1C16.9706 1 21 5.02944 21 10Z" stroke="currentColor" stroke-width="2" />
+                        <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" />
+                      </svg>
+                      <span class="location-title">Location</span>
+                    </div>
+                    <div class="location-content">
+                      {% if alert_data.estimatedEventLocation.name %}
+                        <div class="location-item">
+                          <span class="location-value">{{ alert_data.estimatedEventLocation.name }}</span>
+                        </div>
+                      {% endif %}
+                      {% if alert_data.estimatedEventLocation.coordinates %}
+                        <div class="location-item">
+                          <span class="location-label">Coordinates:</span>
+                          <span class="location-value coordinates">
+                            {{ alert_data.estimatedEventLocation.coordinates.0 }}°N,
+                            {{ alert_data.estimatedEventLocation.coordinates.1 }}°E
+                          </span>
+                        </div>
+                      {% endif %}
+                      {% if alert_data.estimatedEventLocation.probabilityRadius %}
+                        <div class="location-item">
+                          <span class="location-label">Radius:</span>
+                          <span class="location-value">Within {{ alert_data.estimatedEventLocation.probabilityRadius }}
+                          miles</span>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+                <!-- Footer Info -->
+                <div class="footer-info">
+                  {% if alert_data.listsMatched %}
+                    <div class="info-item">
+                      <span class="label">Lists</span>
+                      <span class="value" id="lists">
+                        {% for list in alert_data.listsMatched %}
+                          {{ list.name }}
+                          {% if not forloop.last %},{% endif %}
+                        {% endfor %}
+                      </span>
                     </div>
                   {% endif %}
-                  <!-- Alert Metadata Section -->
-                  {% if alert_data.metadata and alert_data.metadata.0.cyber %}
-                    <div class="alert-metadata" id="alertMetadata">
-                      <div class="metadata-title">Alert Metadata</div>
-                      <!-- URL Section -->
-                      {% if alert_data.metadata.0.cyber.URL %}
-                        <div class="metadata-section">
-                          <div class="section-header" onclick="toggleMetadataSection('url-section')">
-                            <h3>URL</h3>
-                            <span class="dropdown-icon">&#9660;</span>
-                          </div>
-                          <div id="url-section" class="url-list">
-                            {% for url in alert_data.metadata.0.cyber.URL %}
-                              <div class="url-item">
-                                {% if url.name %}
-                                  {{ url.name }}
+                  {% if alert_data.alertCompanies %}
+                    <div class="info-item">
+                      <span class="label">Companies</span>
+                      <span class="value" id="companies">
+                        {% for company in alert_data.alertCompanies %}
+                          {{ company.name }}
+                          {% if not forloop.last %},{% endif %}
+                        {% endfor %}
+                      </span>
+                    </div>
+                  {% endif %}
+                  {% if alert_data.alertTopics %}
+                    <div class="info-item">
+                      <span class="label">Topics</span>
+                      <span class="value" id="topics">
+                        {% for topic in alert_data.alertTopics %}
+                          {{ topic.name }}
+                          {% if not forloop.last %},{% endif %}
+                        {% endfor %}
+                      </span>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              <!-- Intel Agents Modal -->
+              <div id="intelModal" class="dataminr-modal">
+                <div class="dataminr-modal-content">
+                  <div class="dataminr-modal-header">
+                    <button type="submit" class="back-btn" onclick="closeIntelModal()">← Back</button>
+                    <br>
+                    <svg width="22" height="22">
+                      <use href="#intel-agent-icon" />
+                    </svg>
+                    <h3>Intel Agents</h3>
+                    <button type="submit" class="close-btn" onclick="closeIntelModal()">×</button>
+                  </div>
+                  <div class="dataminr-modal-tabs">
+                    <button type="submit" class="tab active" onclick="switchTab('overview')">Overview</button>
+                    {% if alert_data.intelAgents.0.discoveredEntities %}
+                      <button type="submit" class="tab" onclick="switchTab('entities')">Discovered entities</button>
+                    {% endif %}
+                  </div>
+                  <div class="dataminr-modal-body">
+                    <div id="overview-content" class="tab-content active">
+                      {% if alert_data.intelAgents %}
+                        {% for agent in alert_data.intelAgents %}
+                          {% if agent.summary %}
+                            {% for summary_item in agent.summary %}
+                              <div style="margin-bottom: 16px;">
+                                <strong>{{ summary_item.title }}:</strong>
+                                <br>
+                                {% if summary_item.content %}
+                                  {% for content_item in summary_item.content %}
+                                    {{ content_item }}
+                                    {% if not forloop.last %}{% endif %}
+                                  {% endfor %}
                                 {% else %}
-                                  {{ url }}
+                                  No content available
                                 {% endif %}
                               </div>
                             {% endfor %}
-                          </div>
-                        </div>
-                      {% endif %}
-                      <!-- Threat Actor Section -->
-                      {% if alert_data.metadata.0.cyber.threatActors %}
-                        <div class="metadata-section">
-                          <div class="section-header"
-                               onclick="toggleMetadataSection('threat-actor-section')">
-                            <h3>Threat Actor</h3>
-                            <span class="dropdown-icon">&#9660;</span>
-                          </div>
-                          <div id="threat-actor-section">
-                            <table class="metadata-table">
-                              <thead>
-                                <tr>
-                                  <th>Threat Actor</th>
-                                  <th>Country of origin</th>
-                                  <th>Type</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                {% for actor in alert_data.metadata.0.cyber.threatActors %}
-                                  <tr>
-                                    <td>
-                                      <a href="#"
-                                         class="cve-link entity-clickable"
-                                         onclick="openEntityByName('{{ actor.name|escapejs }}', event)">{{ actor.name }}</a>
-                                    </td>
-                                    <td>
-                                      {% if actor.countryOfOrigin %}
-                                        {{ actor.countryOfOrigin }}
-                                      {% else %}
-                                        -
-                                      {% endif %}
-                                    </td>
-                                    <td>{{ actor.type|default:"-" }}</td>
-                                  </tr>
-                                {% endfor %}
-                              </tbody>
-                            </table>
-                          </div>
-                        </div>
-                      {% endif %}
-                      <!-- Malware Section -->
-                      {% if alert_data.metadata.0.cyber.malware %}
-                        <div class="metadata-section">
-                          <div class="section-header"
-                               onclick="toggleMetadataSection('malware-section')">
-                            <h3>Malware</h3>
-                            <span class="dropdown-icon">&#9660;</span>
-                          </div>
-                          <div id="malware-section">
-                            <table class="metadata-table">
-                              <thead>
-                                <tr>
-                                  <th>Malware</th>
-                                  <th>Affected Operating System</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                {% for malware in alert_data.metadata.0.cyber.malware %}
-                                  <tr>
-                                    <td>
-                                      <span class="malware-name entity-clickable"
-                                            onclick="openEntityByName('{{ malware.name|escapejs }}', event)">{{ malware.name }}</span>
-                                    </td>
-                                    <td>
-                                      {% for os in malware.affectedOperatingSystems %}
-                                        {% if os == "win" %}
-                                          Windows
-                                        {% elif os == "linux" %}
-                                          Linux
-                                        {% elif os == "mac" %}
-                                          macOS
-                                        {% else %}
-                                          {{ os|title }}
-                                        {% endif %}
-                                        {% if not forloop.last %},{% endif %}
-                                      {% endfor %}
-                                    </td>
-                                  </tr>
-                                {% endfor %}
-                              </tbody>
-                            </table>
-                          </div>
-                        </div>
-                      {% endif %}
-                      <!-- Vulnerability Section -->
-                      {% if alert_data.metadata.0.cyber.vulnerabilities %}
-                        <div class="metadata-section">
-                          <div class="section-header"
-                               onclick="toggleMetadataSection('vulnerability-section')">
-                            <h3>Vulnerability</h3>
-                            <span class="dropdown-icon">&#9660;</span>
-                          </div>
-                          <div id="vulnerability-section">
-                            <table class="metadata-table" id="vulnerabilityTable">
-                              <thead>
-                                <tr>
-                                  <th class="sortable-header">Vulnerability</th>
-                                  <th class="sortable-header" onclick="sortVulnerabilityTable(1, 'number')">
-                                    CVSS score
-                                    <span class="sort-icon">
-                                      <svg width="12" height="12">
-                                        <use href="#sort-arrow-icon" />
-                                      </svg>
-                                    </span>
-                                  </th>
-                                  <th class="sortable-header"
-                                      onclick="sortVulnerabilityTable(2, 'severity')">
-                                    Severity
-                                    <span class="sort-icon">
-                                      <svg width="12" height="12">
-                                        <use href="#sort-arrow-icon" />
-                                      </svg>
-                                    </span>
-                                  </th>
-                                  <th class="sortable-header" onclick="sortVulnerabilityTable(3, 'number')">
-                                    EPSS score
-                                    <span class="sort-icon">
-                                      <svg width="12" height="12">
-                                        <use href="#sort-arrow-icon" />
-                                      </svg>
-                                    </span>
-                                  </th>
-                                </tr>
-                              </thead>
-                              <tbody id="vulnerabilityTableBody">
-                                {% for vuln in alert_data.metadata.0.cyber.vulnerabilities %}
-                                  <tr>
-                                    <td>
-                                      <a href="#"
-                                         class="cve-link entity-clickable"
-                                         onclick="openEntityByName('{{ vuln.id|escapejs }}', event)">{{ vuln.id }}</a>
-                                    </td>
-                                    <td data-sort-value="{{ vuln.cvss|default:0 }}">
-                                      {% if vuln.cvss and vuln.cvss != 0 %}
-                                        {{ vuln.cvss|floatformat:1 }}
-                                      {% else %}
-                                        -
-                                      {% endif %}
-                                    </td>
-                                    <td data-sort-value="{% if vuln.cvss >= 9.0 %}4{% elif vuln.cvss >= 7.0 %}3{% elif vuln.cvss >= 4.0 %}2{% else %}1{% endif %}">
-                                      {% if vuln.cvss >= 9.0 %}
-                                        <span class="severity-badge severity-critical">Critical</span>
-                                      {% elif vuln.cvss >= 7.0 %}
-                                        <span class="severity-badge severity-high">High</span>
-                                      {% elif vuln.cvss >= 4.0 %}
-                                        <span class="severity-badge severity-medium">Medium</span>
-                                      {% else %}
-                                        <span class="severity-badge severity-low">Low</span>
-                                      {% endif %}
-                                    </td>
-                                    <td data-sort-value="{{ vuln.epssScore|default:0 }}">
-                                      {% if vuln.epssScore and vuln.epssScore != 0 %}
-                                        {{ vuln.epssScore|floatformat:1 }}%
-                                      {% else %}
-                                        -
-                                      {% endif %}
-                                    </td>
-                                  </tr>
-                                {% endfor %}
-                              </tbody>
-                            </table>
-                          </div>
+                          {% endif %}
+                        {% endfor %}
+                      {% else %}
+                        <div style="margin-bottom: 16px;">
+                          <strong>No Intel Agents data available</strong>
+                          <br>
+                          Please check the alert data source.
                         </div>
                       {% endif %}
                     </div>
-                  {% endif %}
-                  <!-- Location Section -->
-                  {% if alert_data.estimatedEventLocation %}
-                    <div class="location-section">
-                      <div class="location-header">
-                        <svg class="location-icon"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             xmlns="http://www.w3.org/2000/svg">
-                          <path d="M21 10C21 17 12 23 12 23S3 17 3 10C3 5.02944 7.02944 1 12 1C16.9706 1 21 5.02944 21 10Z" stroke="currentColor" stroke-width="2" />
-                          <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" />
-                        </svg>
-                        <span class="location-title">Location</span>
-                      </div>
-                      <div class="location-content">
-                        {% if alert_data.estimatedEventLocation.name %}
-                          <div class="location-item">
-                            <span class="location-value">{{ alert_data.estimatedEventLocation.name }}</span>
-                          </div>
-                        {% endif %}
-                        {% if alert_data.estimatedEventLocation.coordinates %}
-                          <div class="location-item">
-                            <span class="location-label">Coordinates:</span>
-                            <span class="location-value coordinates">
-                              {{ alert_data.estimatedEventLocation.coordinates.0 }}&#176;N,
-                              {{ alert_data.estimatedEventLocation.coordinates.1 }}&#176;E
-                            </span>
-                          </div>
-                        {% endif %}
-                        {% if alert_data.estimatedEventLocation.probabilityRadius %}
-                          <div class="location-item">
-                            <span class="location-label">Radius:</span>
-                            <span class="location-value">Within {{ alert_data.estimatedEventLocation.probabilityRadius }}
-                            miles</span>
-                          </div>
-                        {% endif %}
-                      </div>
-                    </div>
-                  {% endif %}
-                  <!-- Footer Info -->
-                  <div class="footer-info">
-                    {% if alert_data.listsMatched %}
-                      <div class="info-item">
-                        <span class="label">Lists</span>
-                        <span class="value" id="lists">
-                          {% for list in alert_data.listsMatched %}
-                            {{ list.name }}
-                            {% if not forloop.last %},{% endif %}
-                          {% endfor %}
-                        </span>
-                      </div>
-                    {% endif %}
-                    {% if alert_data.alertCompanies %}
-                      <div class="info-item">
-                        <span class="label">Companies</span>
-                        <span class="value" id="companies">
-                          {% for company in alert_data.alertCompanies %}
-                            {{ company.name }}
-                            {% if not forloop.last %},{% endif %}
-                          {% endfor %}
-                        </span>
-                      </div>
-                    {% endif %}
-                    {% if alert_data.alertTopics %}
-                      <div class="info-item">
-                        <span class="label">Topics</span>
-                        <span class="value" id="topics">
-                          {% for topic in alert_data.alertTopics %}
-                            {{ topic.name }}
-                            {% if not forloop.last %},{% endif %}
-                          {% endfor %}
-                        </span>
-                      </div>
-                    {% endif %}
-                  </div>
-                </div>
-                <!-- Intel Agents Modal -->
-                <div id="intelModal" class="dataminr-modal">
-                  <div class="dataminr-modal-content">
-                    <div class="dataminr-modal-header">
-                      <button class="back-btn" onclick="closeIntelModal()">&#8592; Back</button>
-                      <br>
-                      <svg width="22" height="22">
-                        <use href="#intel-agent-icon" />
-                      </svg>
-                      <h3>Intel Agents</h3>
-                      <button class="close-btn" onclick="closeIntelModal()">&#215;</button>
-                    </div>
-                    <div class="dataminr-modal-tabs">
-                      <button class="tab active" onclick="switchTab('overview')">Overview</button>
-                      {% if alert_data.intelAgents.0.discoveredEntities %}
-                        <button class="tab" onclick="switchTab('entities')">Discovered entities</button>
-                      {% endif %}
-                    </div>
-                    <div class="dataminr-modal-body">
-                      <div id="overview-content" class="tab-content active">
-                        {% if alert_data.intelAgents %}
-                          {% for agent in alert_data.intelAgents %}
-                            {% if agent.summary %}
-                              {% for summary_item in agent.summary %}
-                                <div style="margin-bottom: 16px;">
-                                  <strong>{{ summary_item.title }}:</strong>
-                                  <br>
-                                  {% if summary_item.content %}
-                                    {% for content_item in summary_item.content %}
-                                      {{ content_item }}
-                                      {% if not forloop.last %}{% endif %}
-                                    {% endfor %}
-                                  {% else %}
-                                    No content available
-                                  {% endif %}
-                                </div>
-                              {% endfor %}
-                            {% endif %}
-                          {% endfor %}
-                        {% else %}
-                          <div style="margin-bottom: 16px;">
-                            <strong>No Intel Agents data available</strong>
-                            <br>
-                            Please check the alert data source.
-                          </div>
-                        {% endif %}
-                      </div>
-                      <div id="entities-content" class="tab-content">
-                        {% if alert_data.intelAgents %}
-                          {% for agent in alert_data.intelAgents %}
-                            {% if agent.discoveredEntities %}
-                              {% for entity in agent.discoveredEntities %}
-                                <div class="entity-item clickable-entity"
-                                     onclick="closeIntelModal(); openEntityDetailModal('{{ forloop.counter }}')"
-                                     style="cursor: pointer">
-                                  <svg width="16" height="20">
-                                    <use href="#shield-icon" />
-                                  </svg>
-                                  <div style="flex: 1;">
-                                    <div class="entity-name">{{ entity.name }}</div>
-                                    {% if entity.summary %}<div class="entity-summary">{{ entity.summary }}</div>{% endif %}
-                                  </div>
-                                  <span class="entity-type">{{ entity.type }}</span>
-                                  <span class="chevron-right">&#8250;</span>
-                                </div>
-                              {% endfor %}
-                            {% endif %}
-                          {% endfor %}
-                        {% else %}
-                          <div class="entity-item">
-                            <span class="entity-icon">
-                              <svg width="20"
-                                   height="20"
-                                   viewBox="0 0 24 24"
-                                   fill="none"
-                                   xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-                              </svg>
-                            </span>
-                            <div style="flex: 1;">
-                              <div class="entity-name">No entities available</div>
-                              <div style="font-size: 12px; color: #cdced6; margin-top: 4px;">
-                                Check alert data
-                                source
-                              </div>
-                            </div>
-                            <span class="entity-type">N/A</span>
-                          </div>
-                        {% endif %}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- Entity Detail Modals - Dynamic content populated via Django templates -->
-                {% for agent in alert_data.intelAgents %}
-                  {% if agent.discoveredEntities %}
-                    {% for entity in agent.discoveredEntities %}
-                      <div id="entityDetailModal{{ forloop.counter }}"
-                           class="entity-detail-modal">
-                        <div class="entity-detail-content">
-                          <div class="entity-detail-header">
-                            <div class="entity-header-top">
-                              <button class="back-btn"
-                                      onclick="closeEntityDetailModal('{{ forloop.counter }}')">&#8592; Back</button>
-                              <button class="close-btn"
-                                      onclick="closeEntityDetailModal('{{ forloop.counter }}')">&#215;</button>
-                            </div>
-                            <div class="entity-title-section">
-                              <div class="entity-title">
+                    <div id="entities-content" class="tab-content">
+                      {% if alert_data.intelAgents %}
+                        {% for agent in alert_data.intelAgents %}
+                          {% if agent.discoveredEntities %}
+                            {% for entity in agent.discoveredEntities %}
+                              <div class="entity-item clickable-entity"
+                                   onclick="closeIntelModal(); openEntityDetailModal('{{ forloop.counter }}')"
+                                   style="cursor: pointer">
                                 <svg width="16" height="20">
                                   <use href="#shield-icon" />
                                 </svg>
-                                <span>{{ entity.name }}</span>
+                                <div style="flex: 1;">
+                                  <div class="entity-name">{{ entity.name }}</div>
+                                  {% if entity.summary %}<div class="entity-summary">{{ entity.summary }}</div>{% endif %}
+                                </div>
+                                <span class="entity-type">{{ entity.type }}</span>
+                                <span class="chevron-right">›</span>
                               </div>
-                              <div class="entity-type-badge">{{ entity.type }}</div>
+                            {% endfor %}
+                          {% endif %}
+                        {% endfor %}
+                      {% else %}
+                        <div class="entity-item">
+                          <span class="entity-icon">
+                            <svg width="20"
+                                 height="20"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                              <path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                            </svg>
+                          </span>
+                          <div style="flex: 1;">
+                            <div class="entity-name">No entities available</div>
+                            <div style="font-size: 12px; color: #cdced6; margin-top: 4px;">
+                              Check alert data
+                              source
                             </div>
                           </div>
-                          <!-- Tabs -->
-                          <div class="entity-detail-tabs">
-                            <button class="entity-tab active"
-                                    onclick="switchEntityTab('{{ forloop.counter }}', 'about')">About</button>
-                            {% if entity.products %}
-                              <button class="entity-tab"
-                                      onclick="switchEntityTab('{{ forloop.counter }}', 'products')">
-                                Affected
-                                Products
-                              </button>
-                            {% endif %}
-                            {% if entity.yaraRules %}
-                              <button class="entity-tab"
-                                      onclick="switchEntityTab('{{ forloop.counter }}', 'yara')">
-                                Yara
-                                Rules
-                              </button>
-                            {% endif %}
-                            {% if entity.ttps %}
-                              <button class="entity-tab"
-                                      onclick="switchEntityTab('{{ forloop.counter }}', 'ttps')">TTPs</button>
-                            {% endif %}
+                          <span class="entity-type">N/A</span>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Entity Detail Modals - Dynamic content populated via Django templates -->
+              {% for agent in alert_data.intelAgents %}
+                {% if agent.discoveredEntities %}
+                  {% for entity in agent.discoveredEntities %}
+                    <div id="entityDetailModal{{ forloop.counter }}"
+                         class="entity-detail-modal">
+                      <div class="entity-detail-content">
+                        <div class="entity-detail-header">
+                          <div class="entity-header-top">
+                            <button type="submit"
+                                    class="back-btn"
+                                    onclick="closeEntityDetailModal('{{ forloop.counter }}')">← Back</button>
+                            <button type="submit"
+                                    class="close-btn"
+                                    onclick="closeEntityDetailModal('{{ forloop.counter }}')">×</button>
                           </div>
-                          <div class="entity-detail-body">
-                            <div id="about-content{{ forloop.counter }}"
-                                 class="entity-tab-content active">
-                              {% if entity.summary %}
-                                <div class="entity-info-item">
-                                  <span class="entity-info-label">Summary</span>
-                                  <div class="entity-info-value">{{ entity.summary }}</div>
-                                  {% if entity.countryOfOrigin %}
-                                    <div class="entity-info-label">Country of Origin</div>
-                                    <img class="country-flag"
-                                         src="https://flagcdn.com/w20/{{ entity.countryOfOrigin|lower }}.png"
-                                         srcset="https://flagcdn.com/w40/{{ entity.countryOfOrigin|lower }}.png 2x"
-                                         alt="{{ entity.countryOfOrigin }}"
-                                         width="20"
-                                         height="15">
-                                    <span class="entity-info-value">{{ entity.countryName|default:entity.countryOfOrigin }}</span>
-                                  {% endif %}
-                                </div>
-                              {% endif %}
-                              {% if entity.name %}
-                                <div class="entity-info-item">
-                                  <span class="entity-info-label">Name</span>
-                                  <div class="entity-info-value">{{ entity.name }}</div>
-                                </div>
-                              {% endif %}
-                              {% if entity.cvss %}
-                                <div class="entity-info-item">
-                                  <span class="entity-info-label">CVSS Score</span>
-                                  <div class="entity-info-value">{{ entity.cvss }}</div>
-                                </div>
-                              {% endif %}
-                              {% if entity.publishedDate %}
-                                <div class="entity-info-item">
-                                  <span class="entity-info-label">CVE Publish Date</span>
-                                  <div class="entity-info-value">{{ entity.publishedDate }}</div>
-                                </div>
-                              {% endif %}
-                              {% if entity.aliases %}
-                                <div class="entity-info-item">
-                                  <span class="entity-info-label">Aliases</span>
-                                  <div class="entity-info-value">
-                                    <ul class="entity-aliases-list">
-                                      {% for alias in entity.aliases %}<li class="entity-alias-item">{{ alias|escape }}</li>{% endfor %}
-                                    </ul>
-                                  </div>
-                                </div>
-                              {% endif %}
-                              {% if entity.knownExploitedDate %}
-                                <div class="entity-info-item">
-                                  <span class="entity-info-label">Known Exploited Date</span>
-                                  <div class="entity-info-value">{{ entity.knownExploitedDate }}</div>
-                                </div>
-                              {% endif %}
-                              {% if entity.operatingSystems %}
-                                <div class="entity-info-item">
-                                  <span class="entity-info-label">Affected Operating Systems</span>
-                                  <div class="entity-info-value">
-                                    {% for os in entity.operatingSystems %}
-                                      {{ os }}
-                                      {% if not forloop.last %},{% endif %}
-                                    {% endfor %}
-                                  </div>
-                                </div>
-                              {% endif %}
-                              {% if entity.threatActors %}
-                                <div class="entity-info-item">
-                                  <span class="entity-info-label">Associated Threat Actors</span>
-                                  <ul class="entity-threat-actors">
-                                    {% for actor in entity.threatActors %}<li>{{ actor.name }}</li>{% endfor %}
+                          <div class="entity-title-section">
+                            <div class="entity-title">
+                              <svg width="16" height="20">
+                                <use href="#shield-icon" />
+                              </svg>
+                              <span>{{ entity.name }}</span>
+                            </div>
+                            <div class="entity-type-badge">{{ entity.type }}</div>
+                          </div>
+                        </div>
+                        <!-- Tabs -->
+                        <div class="entity-detail-tabs">
+                          <button type="submit"
+                                  class="entity-tab active"
+                                  onclick="switchEntityTab('{{ forloop.counter }}', 'about')">About</button>
+                          {% if entity.products %}
+                            <button type="submit"
+                                    class="entity-tab"
+                                    onclick="switchEntityTab('{{ forloop.counter }}', 'products')">
+                              Affected
+                              Products
+                            </button>
+                          {% endif %}
+                          {% if entity.yaraRules %}
+                            <button type="submit"
+                                    class="entity-tab"
+                                    onclick="switchEntityTab('{{ forloop.counter }}', 'yara')">
+                              Yara
+                              Rules
+                            </button>
+                          {% endif %}
+                          {% if entity.ttps %}
+                            <button type="submit"
+                                    class="entity-tab"
+                                    onclick="switchEntityTab('{{ forloop.counter }}', 'ttps')">TTPs</button>
+                          {% endif %}
+                        </div>
+                        <div class="entity-detail-body">
+                          <div id="about-content{{ forloop.counter }}"
+                               class="entity-tab-content active">
+                            {% if entity.summary %}
+                              <div class="entity-info-item">
+                                <span class="entity-info-label">Summary</span>
+                                <div class="entity-info-value">{{ entity.summary }}</div>
+                                {% if entity.countryOfOrigin %}
+                                  <div class="entity-info-label">Country of Origin</div>
+                                  <img class="country-flag"
+                                       src="https://flagcdn.com/w20/{{ entity.countryOfOrigin|lower }}.png"
+                                       srcset="https://flagcdn.com/w40/{{ entity.countryOfOrigin|lower }}.png 2x"
+                                       alt="{{ entity.countryOfOrigin }}"
+                                       width="20"
+                                       height="15">
+                                  <span class="entity-info-value">{{ entity.countryName|default:entity.countryOfOrigin }}</span>
+                                {% endif %}
+                              </div>
+                            {% endif %}
+                            {% if entity.name %}
+                              <div class="entity-info-item">
+                                <span class="entity-info-label">Name</span>
+                                <div class="entity-info-value">{{ entity.name }}</div>
+                              </div>
+                            {% endif %}
+                            {% if entity.cvss %}
+                              <div class="entity-info-item">
+                                <span class="entity-info-label">CVSS Score</span>
+                                <div class="entity-info-value">{{ entity.cvss }}</div>
+                              </div>
+                            {% endif %}
+                            {% if entity.publishedDate %}
+                              <div class="entity-info-item">
+                                <span class="entity-info-label">CVE Publish Date</span>
+                                <div class="entity-info-value">{{ entity.publishedDate }}</div>
+                              </div>
+                            {% endif %}
+                            {% if entity.aliases %}
+                              <div class="entity-info-item">
+                                <span class="entity-info-label">Aliases</span>
+                                <div class="entity-info-value">
+                                  <ul class="entity-aliases-list">
+                                    {% for alias in entity.aliases %}<li class="entity-alias-item">{{ alias|escape }}</li>{% endfor %}
                                   </ul>
                                 </div>
-                              {% endif %}
-                            </div>
-                            {% if entity.products %}
-                              <div id="products-content{{ forloop.counter }}" class="entity-tab-content">
-                                {% regroup entity.products by productVendor as vendor_groups %}
-                                {% for vendor_group in vendor_groups %}
-                                  <div class="products-container">
-                                    <span class="vendor-name">{{ vendor_group.grouper }}</span>
-                                    <ul class="product-list">
-                                      {% for product in vendor_group.list %}<li class="product-item">{{ product.productName }}</li>{% endfor %}
-                                    </ul>
-                                  </div>
-                                {% endfor %}
                               </div>
                             {% endif %}
-                            <!-- TTPs Tab Content -->
-                            {% if entity.ttps %}
-                              <div id="ttps-content{{ forloop.counter }}" class="entity-tab-content">
-                                <div class="ttps-container">
-                                  {% regroup entity.ttps by tacticName as tactics_grouped %}
-                                  {% for tactic_group in tactics_grouped %}
-                                    <div class="ttp-tactic-section">
-                                      <div class="ttp-tactic-header"
-                                           onclick="toggleTTPSection('{{ forloop.parentloop.counter }}-{{ forloop.counter }}')">
-                                        <div class="ttp-tactic-info">
-                                          <div class="ttp-tactic-name">{{ tactic_group.grouper }} {{ tactic_group.list.0.techniqueId }}</div>
-                                          <div class="ttp-technique-details">
-                                            {% for ttp in tactic_group.list %}
-                                              {% if ttp.topLevelTechniqueName %}
-                                                {{ ttp.topLevelTechniqueName }}: {{ ttp.techniqueName }}
-                                              {% else %}
-                                                {{ ttp.techniqueName }}
-                                              {% endif %}
-                                              {% if not forloop.last %},{% endif %}
-                                            {% endfor %}
-                                          </div>
-                                        </div>
-                                        <div class="ttp-expand-icon">
-                                          <svg width="16"
-                                               height="16"
-                                               viewBox="0 0 24 24"
-                                               fill="none"
-                                               xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                                          </svg>
-                                        </div>
-                                      </div>
-                                      <div id="ttp-section-{{ forloop.parentloop.counter }}-{{ forloop.counter }}"
-                                           class="ttp-tactic-content"
-                                           style="display: none">
-                                        {% for ttp in tactic_group.list %}
-                                          <div class="ttp-technique-item">
-                                            <div class="ttp-technique-name">
-                                              {% if ttp.topLevelTechniqueName %}
-                                                {{ ttp.topLevelTechniqueName }}: {{ ttp.techniqueName }}
-                                              {% else %}
-                                                {{ ttp.techniqueName }}
-                                              {% endif %}
-                                            </div>
-                                            <div class="ttp-technique-id">{{ ttp.techniqueId }}</div>
-                                          </div>
-                                        {% endfor %}
-                                      </div>
-                                    </div>
+                            {% if entity.knownExploitedDate %}
+                              <div class="entity-info-item">
+                                <span class="entity-info-label">Known Exploited Date</span>
+                                <div class="entity-info-value">{{ entity.knownExploitedDate }}</div>
+                              </div>
+                            {% endif %}
+                            {% if entity.operatingSystems %}
+                              <div class="entity-info-item">
+                                <span class="entity-info-label">Affected Operating Systems</span>
+                                <div class="entity-info-value">
+                                  {% for os in entity.operatingSystems %}
+                                    {{ os }}
+                                    {% if not forloop.last %},{% endif %}
                                   {% endfor %}
                                 </div>
                               </div>
                             {% endif %}
-                            {% if entity.yaraRules %}
-                              <div id="yara-content{{ forloop.counter }}" class="entity-tab-content">
-                                {% for rule in entity.yaraRules %}
-                                  <div class="yara-rules-section">
-                                    <span class="yara-rule-label">Yara Rule {{ forloop.counter }}</span>
-                                    <div class="yara-rules-container">{{ rule }}</div>
-                                  </div>
-                                {% endfor %}
+                            {% if entity.threatActors %}
+                              <div class="entity-info-item">
+                                <span class="entity-info-label">Associated Threat Actors</span>
+                                <ul class="entity-threat-actors">
+                                  {% for actor in entity.threatActors %}<li>{{ actor.name }}</li>{% endfor %}
+                                </ul>
                               </div>
                             {% endif %}
                           </div>
-                          <div class="entity-source">
-                            {% if entity.type == 'vulnerability' %}
-                              Source: NVD
-                            {% elif entity.type == 'malware' %}
-                              Source: MITRE ATT&CK
-                            {% else %}
-                              Source: Threat Intelligence
-                            {% endif %}
-                          </div>
+                          {% if entity.products %}
+                            <div id="products-content{{ forloop.counter }}" class="entity-tab-content">
+                              {% regroup entity.products by productVendor as vendor_groups %}
+                              {% for vendor_group in vendor_groups %}
+                                <div class="products-container">
+                                  <span class="vendor-name">{{ vendor_group.grouper }}</span>
+                                  <ul class="product-list">
+                                    {% for product in vendor_group.list %}<li class="product-item">{{ product.productName }}</li>{% endfor %}
+                                  </ul>
+                                </div>
+                              {% endfor %}
+                            </div>
+                          {% endif %}
+                          <!-- TTPs Tab Content -->
+                          {% if entity.ttps %}
+                            <div id="ttps-content{{ forloop.counter }}" class="entity-tab-content">
+                              <div class="ttps-container">
+                                {% regroup entity.ttps by tacticName as tactics_grouped %}
+                                {% for tactic_group in tactics_grouped %}
+                                  <div class="ttp-tactic-section">
+                                    <div class="ttp-tactic-header"
+                                         onclick="toggleTTPSection('{{ forloop.parentloop.counter }}-{{ forloop.counter }}')">
+                                      <div class="ttp-tactic-info">
+                                        <div class="ttp-tactic-name">{{ tactic_group.grouper }} {{ tactic_group.list.0.techniqueId }}</div>
+                                        <div class="ttp-technique-details">
+                                          {% for ttp in tactic_group.list %}
+                                            {% if ttp.topLevelTechniqueName %}
+                                              {{ ttp.topLevelTechniqueName }}: {{ ttp.techniqueName }}
+                                            {% else %}
+                                              {{ ttp.techniqueName }}
+                                            {% endif %}
+                                            {% if not forloop.last %},{% endif %}
+                                          {% endfor %}
+                                        </div>
+                                      </div>
+                                      <div class="ttp-expand-icon">
+                                        <svg width="16"
+                                             height="16"
+                                             viewBox="0 0 24 24"
+                                             fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                          <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                      </div>
+                                    </div>
+                                    <div id="ttp-section-{{ forloop.parentloop.counter }}-{{ forloop.counter }}"
+                                         class="ttp-tactic-content"
+                                         style="display: none">
+                                      {% for ttp in tactic_group.list %}
+                                        <div class="ttp-technique-item">
+                                          <div class="ttp-technique-name">
+                                            {% if ttp.topLevelTechniqueName %}
+                                              {{ ttp.topLevelTechniqueName }}: {{ ttp.techniqueName }}
+                                            {% else %}
+                                              {{ ttp.techniqueName }}
+                                            {% endif %}
+                                          </div>
+                                          <div class="ttp-technique-id">{{ ttp.techniqueId }}</div>
+                                        </div>
+                                      {% endfor %}
+                                    </div>
+                                  </div>
+                                {% endfor %}
+                              </div>
+                            </div>
+                          {% endif %}
+                          {% if entity.yaraRules %}
+                            <div id="yara-content{{ forloop.counter }}" class="entity-tab-content">
+                              {% for rule in entity.yaraRules %}
+                                <div class="yara-rules-section">
+                                  <span class="yara-rule-label">Yara Rule {{ forloop.counter }}</span>
+                                  <div class="yara-rules-container">{{ rule }}</div>
+                                </div>
+                              {% endfor %}
+                            </div>
+                          {% endif %}
+                        </div>
+                        <div class="entity-source">
+                          {% if entity.type == "vulnerability" %}
+                            Source: NVD
+                          {% elif entity.type == "malware" %}
+                            Source: MITRE ATT&CK
+                          {% else %}
+                            Source: Threat Intelligence
+                          {% endif %}
                         </div>
                       </div>
-                    {% endfor %}
-                  {% endif %}
-                {% endfor %}
-              </div>
-            {% endfor %}
-          {% endif %}
+                    </div>
+                  {% endfor %}
+                {% endif %}
+              {% endfor %}
+            </div>
         {% endfor %}
-      </div>
-    </body>
-    <script>
+      {% endif %}
+    {% endfor %}
+  </div>
+  </body>
+  <script>
     /**
  * Opens entity detail modal by searching for matching entity name
  * @param {string} entityName - Name of the entity to find and open
@@ -2779,5 +2788,5 @@ window.vulnerabilityCurrentSort = window.vulnerabilityCurrentSort || {column: -1
         tbody.style.opacity = '1';
     }, 100);
 }
-    </script>
-  {% endblock %}
+  </script>
+{% endblock %}
