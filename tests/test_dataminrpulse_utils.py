@@ -76,14 +76,28 @@ class TestValidateIntegerMethod(unittest.TestCase):
     @parameterized.expand(
         [
             ["float", "10.5", "Please provide a valid integer value in the 'page' parameter"],
-            ["negative", "-10", "Please provide a valid non-negative integer value in the 'page' parameter"],
-            ["zero_not_allowed", "0", "Please provide a non-zero positive integer value in the 'page' parameter"],
-            ["alphanumeric", "abc12", "Please provide a valid integer value in the 'page' parameter"],
+            [
+                "negative",
+                "-10",
+                "Please provide a valid non-negative integer value in the 'page' parameter",
+            ],
+            [
+                "zero_not_allowed",
+                "0",
+                "Please provide a non-zero positive integer value in the 'page' parameter",
+            ],
+            [
+                "alphanumeric",
+                "abc12",
+                "Please provide a valid integer value in the 'page' parameter",
+            ],
         ]
     )
     def test_validate_integer_fail(self, _, input_value, expected_message):
         """Test the failed cases for the validate integer method."""
-        ret_val, output = self.util._validate_integer(self.action_result, input_value, "page", False)
+        ret_val, output = self.util._validate_integer(
+            self.action_result, input_value, "page", False
+        )
 
         self.assertFalse(ret_val)
         self.assertIsNone(output)
@@ -236,7 +250,11 @@ class TestGetErrorMessageFromException(unittest.TestCase):
                 "Error message: Error message unavailable. Please check the asset configuration and|or action parameters",
             ],
             ["exception_with_single_arg", Exception("test message"), "Error message: test message"],
-            ["exception_with_multiple_args", Exception("test code", "test message"), "Error code: test code. Error message: test message"],
+            [
+                "exception_with_multiple_args",
+                Exception("test code", "test message"),
+                "Error code: test code. Error message: test message",
+            ],
         ]
     )
     def test_get_error_message_from_exception(self, _, input_value, expected_message):
@@ -282,7 +300,12 @@ class TestProcessHtmlResponse(unittest.TestCase):
 
     @parameterized.expand(
         [
-            ["normal_response", "Oops!<script>document.getElementById('demo')</script>", False, "Status code: 500, Data from server: Oops!"],
+            [
+                "normal_response",
+                "Oops!<script>document.getElementById('demo')</script>",
+                False,
+                "Status code: 500, Data from server: Oops!",
+            ],
         ]
     )
     def test_process_html_response(self, _, response_value, expected_value, expected_message):
@@ -298,7 +321,9 @@ class TestProcessHtmlResponse(unittest.TestCase):
     def test_process_response_html_fail(self):
         """Test the _process_response for html response."""
         response_obj = requests.Response()
-        response_obj._content = b"<html><title>Login Page</title><body>Please login to the system.</body></html>"
+        response_obj._content = (
+            b"<html><title>Login Page</title><body>Please login to the system.</body></html>"
+        )
         response_obj.status_code = 500
         response_obj.headers = {"Content-Type": "text/html; charset=utf-8"}
 
@@ -326,15 +351,31 @@ class TestProcessJsonResponse(unittest.TestCase):
                 "token_response",
                 200,
                 True,
-                {"dmaToken": "dummy_token", "refreshToken": "dummy_refresh_token", "expire": 1675091202903},
-                {"dmaToken": "dummy_token", "refreshToken": "dummy_refresh_token", "expire": 1675091202903},
+                {
+                    "dmaToken": "dummy_token",
+                    "refreshToken": "dummy_refresh_token",
+                    "expire": 1675091202903,
+                },
+                {
+                    "dmaToken": "dummy_token",
+                    "refreshToken": "dummy_refresh_token",
+                    "expire": 1675091202903,
+                },
             ],
             ["valid_success_json_response", 200, True, {"results": []}, {"results": []}],
-            ["valid_failure_json_response", 401, False, {"errors": [{"code": 103, "message": "Authentication error. Invalid token"}]}, None],
+            [
+                "valid_failure_json_response",
+                401,
+                False,
+                {"errors": [{"code": 103, "message": "Authentication error. Invalid token"}]},
+                None,
+            ],
             ["invalid_json_response", 404, False, KeyError("Invalid Json"), None],
         ]
     )
-    def test_process_json_response(self, name, mock_code, expected_status, mock_response, expected_value):
+    def test_process_json_response(
+        self, name, mock_code, expected_status, mock_response, expected_value
+    ):
         """Test the pass and fail cases of process json response method."""
         self.response.status_code = mock_code
         if "token_response" in name:
@@ -364,7 +405,9 @@ class TestGeneralCases(unittest.TestCase):
 
     def test_make_rest_call_invalid_method(self):
         """Test the _make_rest_call with invalid method."""
-        ret_val, response = self.util._make_rest_call("/endpoint", self.action_result, method="invalid_method")
+        ret_val, response = self.util._make_rest_call(
+            "/endpoint", self.action_result, method="invalid_method"
+        )
         self.assertFalse(ret_val)
         self.assertIsNone(response)
         self.assertEqual(self.action_result.get_message(), "Invalid method: invalid_method")
@@ -378,7 +421,8 @@ class TestGeneralCases(unittest.TestCase):
         self.assertFalse(ret_val)
         self.assertIsNone(response)
         self.assertEqual(
-            self.action_result.get_message(), "Error connecting to server. Details: Error code: error code. Error message: error message"
+            self.action_result.get_message(),
+            "Error connecting to server. Details: Error code: error code. Error message: error message",
         )
 
     def test_process_response_unknown_fail(self):
@@ -391,7 +435,9 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
         self.assertIsNone(response)
-        self.assertIn("Can't process response from server. Status code: 500", self.action_result.get_message())
+        self.assertIn(
+            "Can't process response from server. Status code: 500", self.action_result.get_message()
+        )
 
     def test_process_response_long_message_fail(self):
         """Test the _process_response for long response."""
@@ -450,7 +496,11 @@ class TestGetListId(unittest.TestCase):
         return super().setUp()
 
     @parameterized.expand(
-        [["get_list_id", "test1", "3557389"], ["get_list_id2", "test1,test2", "3557389"], ["get_list_id_invalid", "dummy_list", None]]
+        [
+            ["get_list_id", "test1", "3557389"],
+            ["get_list_id2", "test1,test2", "3557389"],
+            ["get_list_id_invalid", "dummy_list", None],
+        ]
     )
     def test_get_list_id_method(self, _, list_names, expected_value):
         """Test the pass and fail cases of get list id method."""
@@ -504,7 +554,9 @@ class TestAddCEF(unittest.TestCase):
     )
     def test_add_cef_method(self, _, alert, expected_value):
         """Test the pass and fail cases of add CEF method."""
-        dataminrpulse_config.ALERT_DATA_CEF.update({"alertId": dataminrpulse_config.ALERT_DATA.get("alertId")})
+        dataminrpulse_config.ALERT_DATA_CEF.update(
+            {"alertId": dataminrpulse_config.ALERT_DATA.get("alertId")}
+        )
         response = self.util._add_cef(alert)
         self.assertEqual(response, expected_value)
 
@@ -552,18 +604,32 @@ class TestExtractCyberValues(unittest.TestCase):
                 "addresses",
                 [{"port": "1977", "sourceAddress": "0.0.0[.]0"}],
             ),
-            ("extract_url", {"metadata": {"cyber": {"URLs": ["example[.]com"]}}}, "URLs", [{"requestURL": "example[.]com"}]),
+            (
+                "extract_url",
+                {"metadata": {"cyber": {"URLs": ["example[.]com"]}}},
+                "URLs",
+                [{"requestURL": "example[.]com"}],
+            ),
             (
                 "extract_hash",
                 {
                     "metadata": {
-                        "cyber": {"hashes": ["5f85677bb01576b77bc0f57057899d9ec92"]}  # pragma: allowlist secret
+                        "cyber": {
+                            "hashes": [
+                                "5f85677bb01576b77bc0f57057899d9ec92",  # pragma: allowlist secret
+                            ]
+                        }
                     }
                 },
                 "hashes",
                 [{"fileHash": "5f85677bb01576b77bc0f57057899d9ec92"}],  # pragma: allowlist secret
             ),
-            ("extract_malware", {"metadata": {"cyber": {"malwares": ["Redline stealer"]}}}, "malwares", [{"malwares": "Redline stealer"}]),
+            (
+                "extract_malware",
+                {"metadata": {"cyber": {"malwares": ["Redline stealer"]}}},
+                "malwares",
+                [{"malwares": "Redline stealer"}],
+            ),
             ("extract_empty", {}, "addresses", []),
         ]
     )

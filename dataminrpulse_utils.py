@@ -55,9 +55,15 @@ class DataminrPulseUtils:
         if connector:
             # Decrypt the state file
             connector.state = self._decrypt_state(connector.state)
-            self._dma_token = connector.state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(consts.DATAMINRPULSE_STATE_DMA_TOKEN, None)
-            self._refresh_token = connector.state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(consts.DATAMINRPULSE_STATE_REFRESH_TOKEN, None)
-            self._expiration_time = connector.state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(consts.DATAMINRPULSE_STATE_EXPIRE, 0)
+            self._dma_token = connector.state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(
+                consts.DATAMINRPULSE_STATE_DMA_TOKEN, None
+            )
+            self._refresh_token = connector.state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(
+                consts.DATAMINRPULSE_STATE_REFRESH_TOKEN, None
+            )
+            self._expiration_time = connector.state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(
+                consts.DATAMINRPULSE_STATE_EXPIRE, 0
+            )
 
     def _get_error_message_from_exception(self, e):
         """Get an appropriate error message from the exception.
@@ -77,7 +83,9 @@ class DataminrPulseUtils:
                 elif len(e.args) == 1:
                     error_msg = e.args[0]
         except Exception as e:
-            self._connector.error_print(f"Error occurred while fetching exception information. Details: {e!s}")
+            self._connector.error_print(
+                f"Error occurred while fetching exception information. Details: {e!s}"
+            )
 
         if not error_code:
             error_text = f"Error message: {error_msg}"
@@ -98,16 +106,24 @@ class DataminrPulseUtils:
         """
         try:
             if not float(parameter).is_integer():
-                return action_result.set_status(phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_INVALID_INT_PARAM.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_INVALID_INT_PARAM.format(key=key)
+                ), None
 
             parameter = int(parameter)
         except Exception:
-            return action_result.set_status(phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_INVALID_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_INVALID_INT_PARAM.format(key=key)
+            ), None
 
         if parameter < 0:
-            return action_result.set_status(phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_NEGATIVE_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_NEGATIVE_INT_PARAM.format(key=key)
+            ), None
         if not allow_zero and parameter == 0:
-            return action_result.set_status(phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_ZERO_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_ZERO_INT_PARAM.format(key=key)
+            ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -122,7 +138,12 @@ class DataminrPulseUtils:
         if response.status_code in consts.DATAMINRPULSE_EMPTY_RESPONSE_STATUS_CODE:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_EMPTY_RESPONSE.format(response.status_code)))
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_ERROR,
+                consts.DATAMINRPULSE_ERROR_EMPTY_RESPONSE.format(response.status_code),
+            )
+        )
 
     def _process_html_response(self, response, action_result):
         """Process the html response returned from the server.
@@ -162,7 +183,12 @@ class DataminrPulseUtils:
             resp_json = response.json()
         except Exception as e:
             error_message = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_JSON_RESPONSE.format(error_message)))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR,
+                    consts.DATAMINRPULSE_ERROR_JSON_RESPONSE.format(error_message),
+                )
+            )
         # Please specify the status codes here
         if 200 <= response.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
@@ -217,18 +243,26 @@ class DataminrPulseUtils:
             return self._process_empty_response(response, action_result)
 
         # everything else is actually an error at this point
-        message = consts.DATAMINRPULSE_ERROR_GENERAL_MSG.format(response.status_code, response.text.replace("{", "{{").replace("}", "}}"))
+        message = consts.DATAMINRPULSE_ERROR_GENERAL_MSG.format(
+            response.status_code, response.text.replace("{", "{{").replace("}", "}}")
+        )
 
         # Large HTML pages may be returned incase of 500 error from server.
         # Use default error message in place of large HTML page.
         if len(message) > 500:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_HTML_RESPONSE))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_HTML_RESPONSE
+                )
+            )
 
         message = f"Can't process response from server. {message}"
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message))
 
-    def _make_rest_call(self, url, action_result, method="get", headers=None, params=None, **kwargs):
+    def _make_rest_call(
+        self, url, action_result, method="get", headers=None, params=None, **kwargs
+    ):
         """Make an REST API call and passes the response to the process method.
 
         :param endpoint: The endpoint string to make the REST API request
@@ -260,7 +294,12 @@ class DataminrPulseUtils:
                 )
             except Exception as e:
                 error_message = self._get_error_message_from_exception(e)
-                return RetVal(action_result.set_status(phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_REST_CALL.format(error_message)))
+                return RetVal(
+                    action_result.set_status(
+                        phantom.APP_ERROR,
+                        consts.DATAMINRPULSE_ERROR_REST_CALL.format(error_message),
+                    )
+                )
 
             if response.status_code not in [429, 500]:
                 break
@@ -296,7 +335,10 @@ class DataminrPulseUtils:
 
         headers = {"Content-Type": "application/x-www-form-urlencoded"}
 
-        data = {"client_id": self._connector.config["client_id"], "client_secret": self._connector.config["client_secret"]}
+        data = {
+            "client_id": self._connector.config["client_id"],
+            "client_secret": self._connector.config["client_secret"],
+        }
         if refresh_token and self._api_version == "v3":
             data.update({"refresh_token": self._refresh_token, "grant_type": "refresh_token"})
         else:
@@ -314,7 +356,9 @@ class DataminrPulseUtils:
         elif self._api_version == "v4":
             base_url = consts.DATAMINRPULSE_BASE_URL.format(api_version="api")
         url = f"{base_url}{endpoint}"
-        ret_val, resp_json = self._make_rest_call(url, action_result, data=data, method="post", headers=headers)
+        ret_val, resp_json = self._make_rest_call(
+            url, action_result, data=data, method="post", headers=headers
+        )
 
         if refresh_token:
             # If refresh token is expired, generate a new token
@@ -331,7 +375,9 @@ class DataminrPulseUtils:
                 endpoint_ref = consts.DATAMINRPULSE_ENDPOINT_TOKEN.format(api_version=2)
                 base_url_ref = consts.DATAMINRPULSE_BASE_URL.format(api_version="gateway")
                 url_ref = f"{base_url_ref}{endpoint_ref}"
-                ret_val, resp_json = self._make_rest_call(url_ref, action_result, data=data, method="post", headers=headers)
+                ret_val, resp_json = self._make_rest_call(
+                    url_ref, action_result, data=data, method="post", headers=headers
+                )
 
         if phantom.is_fail(ret_val):
             self._connector.state.pop(consts.DATAMINRPULSE_STATE_TOKEN, None)
@@ -344,11 +390,14 @@ class DataminrPulseUtils:
                     self._refresh_token = resp_json[consts.DATAMINRPULSE_STATE_REFRESH_TOKEN]
                 except KeyError:
                     return action_result.set_status(
-                        phantom.APP_ERROR, f"Unable to retrieve refresh token for v3 API. {consts.DATAMINR_V3_V4_API_ERROR_MSG}"
+                        phantom.APP_ERROR,
+                        f"Unable to retrieve refresh token for v3 API. {consts.DATAMINR_V3_V4_API_ERROR_MSG}",
                     )
             self._expiration_time = resp_json[consts.DATAMINRPULSE_STATE_EXPIRE]
         except KeyError:
-            self._connector.debug_print("Unable to find the DMA Token (Authentication Token) from the returned response")
+            self._connector.debug_print(
+                "Unable to find the DMA Token (Authentication Token) from the returned response"
+            )
             self._connector.state.pop(consts.DATAMINRPULSE_STATE_TOKEN, None)
             return action_result.set_status(phantom.APP_ERROR, "Token generation failed")
 
@@ -373,7 +422,9 @@ class DataminrPulseUtils:
 
         return False
 
-    def _make_rest_call_helper(self, endpoint, action_result, method="get", headers=None, params=None, **kwargs):
+    def _make_rest_call_helper(
+        self, endpoint, action_result, method="get", headers=None, params=None, **kwargs
+    ):
         """Make the REST API call and generates new token if required.
 
         :param endpoint: The endpoint string to make the REST API request
@@ -388,7 +439,12 @@ class DataminrPulseUtils:
 
         if self._dma_token:
             if self._api_version == "v4":
-                headers.update({"Authorization": f"Bearer {self._dma_token}", "X-Application-Name": "splunk_soar"})
+                headers.update(
+                    {
+                        "Authorization": f"Bearer {self._dma_token}",
+                        "X-Application-Name": "splunk_soar",
+                    }
+                )
             else:
                 headers.update({"Authorization": f"Dmauth {self._dma_token}"})
 
@@ -398,7 +454,9 @@ class DataminrPulseUtils:
             base_url = consts.DATAMINRPULSE_BASE_URL.format(api_version="api")
         url = f"{base_url}{endpoint}"
 
-        ret_val, resp_json = self._make_rest_call(url, action_result, method, headers=headers, params=params, **kwargs)
+        ret_val, resp_json = self._make_rest_call(
+            url, action_result, method, headers=headers, params=params, **kwargs
+        )
 
         # If token is expired, generate a new token
         msg = action_result.get_message()
@@ -415,11 +473,18 @@ class DataminrPulseUtils:
                 return RetVal(action_result.get_status())
 
             if self._api_version == "v4":
-                headers.update({"Authorization": f"Bearer {self._dma_token}", "X-Application-Name": "splunk_soar"})
+                headers.update(
+                    {
+                        "Authorization": f"Bearer {self._dma_token}",
+                        "X-Application-Name": "splunk_soar",
+                    }
+                )
             else:
                 headers.update({"Authorization": f"Dmauth {self._dma_token}"})
 
-            ret_val, resp_json = self._make_rest_call(url, action_result, method, headers=headers, params=params, **kwargs)
+            ret_val, resp_json = self._make_rest_call(
+                url, action_result, method, headers=headers, params=params, **kwargs
+            )
         if phantom.is_fail(ret_val):
             return RetVal(action_result.get_status())
 
@@ -480,7 +545,9 @@ class DataminrPulseUtils:
             else:
                 container["name"] = alert.get("headline") or alert["alertId"]
             container["severity"] = alert.get("alertType", {}).get("name", "Alert")
-            container["source_data_identifier"] = alert.get("linkedAlerts", [{}])[0].get("parentAlertId") or alert.get("alertId")
+            container["source_data_identifier"] = alert.get("linkedAlerts", [{}])[0].get(
+                "parentAlertId"
+            ) or alert.get("alertId")
         elif self._api_version == "v3":
             container["name"] = alert.get("caption") or alert["alertId"]
             container["severity"] = alert.get("alertType", {}).get("name", "Alert")
@@ -494,10 +561,16 @@ class DataminrPulseUtils:
         if consts.DATAMINRPULSE_DUPLICATE_CONTAINER_FOUND_MSG in message.lower():
             self._connector.debug_print("Duplicate container found")
             if regen_ai:
-                self._connector.debug_print("Updating existing artifacts with latest regen AI information")
+                self._connector.debug_print(
+                    "Updating existing artifacts with latest regen AI information"
+                )
                 artifacts = self._get_artifacts(container_id)
                 for artifact in artifacts:
-                    self._update_artifact(artifact, intel_agents=alert.get("intelAgents"), live_brief=alert.get("liveBrief"))
+                    self._update_artifact(
+                        artifact,
+                        intel_agents=alert.get("intelAgents"),
+                        live_brief=alert.get("liveBrief"),
+                    )
 
         self._connector.debug_print("Creating alert artifacts")
         alert_artifacts = self._create_alert_artifacts(container_id, alert)
@@ -599,7 +672,11 @@ class DataminrPulseUtils:
                     cyber_artifact["severity"] = alert.get("alertType", {}).get("name", "Alert")
                     cyber_artifact["source_data_identifier"] = artifact_id
                     # Set the contains
-                    cyber_artifact["cef_types"] = {"ip": ["ip"], "value": ["hash", "md5", "sha1", "sha256"], "asn": ["asn"]}
+                    cyber_artifact["cef_types"] = {
+                        "ip": ["ip"],
+                        "value": ["hash", "md5", "sha1", "sha256"],
+                        "asn": ["asn"],
+                    }
                     artifacts.append(cyber_artifact)
 
         artifacts.append(alert_artifact)
@@ -608,7 +685,9 @@ class DataminrPulseUtils:
 
     def _epoch_to_utc(self, parameter):
         """Convert epoch to datetime in UTC format"""
-        parameter = datetime.datetime.utcfromtimestamp(int(parameter) / 1000).strftime("%Y-%m-%d %H:%M:%S")
+        parameter = datetime.datetime.utcfromtimestamp(int(parameter) / 1000).strftime(
+            "%Y-%m-%d %H:%M:%S"
+        )
         parameter = "{} {}".format(parameter, "UTC")
         return parameter
 
@@ -625,7 +704,9 @@ class DataminrPulseUtils:
                     value = [value]
                 cef[key] = value
             except Exception:
-                self._connector.debug_print(f"Exception occurred for {key} while adding CEF data to alert artifact")
+                self._connector.debug_print(
+                    f"Exception occurred for {key} while adding CEF data to alert artifact"
+                )
                 cef[key] = value
 
         return cef
@@ -701,17 +782,21 @@ class DataminrPulseUtils:
         :param state: state dictionary to be encrypted
         :return: state dictionary with encrypted token
         """
-        dma_token = state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(consts.DATAMINRPULSE_STATE_DMA_TOKEN)
-        refresh_token = state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(consts.DATAMINRPULSE_STATE_REFRESH_TOKEN)
+        dma_token = state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(
+            consts.DATAMINRPULSE_STATE_DMA_TOKEN
+        )
+        refresh_token = state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(
+            consts.DATAMINRPULSE_STATE_REFRESH_TOKEN
+        )
         try:
             if dma_token:
-                state[consts.DATAMINRPULSE_STATE_TOKEN][consts.DATAMINRPULSE_STATE_DMA_TOKEN] = encryption_helper.encrypt(
-                    dma_token, self._connector.get_asset_id()
+                state[consts.DATAMINRPULSE_STATE_TOKEN][consts.DATAMINRPULSE_STATE_DMA_TOKEN] = (
+                    encryption_helper.encrypt(dma_token, self._connector.get_asset_id())
                 )
             if refresh_token:
-                state[consts.DATAMINRPULSE_STATE_TOKEN][consts.DATAMINRPULSE_STATE_REFRESH_TOKEN] = encryption_helper.encrypt(
-                    refresh_token, self._connector.get_asset_id()
-                )
+                state[consts.DATAMINRPULSE_STATE_TOKEN][
+                    consts.DATAMINRPULSE_STATE_REFRESH_TOKEN
+                ] = encryption_helper.encrypt(refresh_token, self._connector.get_asset_id())
         except Exception as e:
             self._connector.debug_print("Error occurred while encrypting the state file.", e)
             state.pop(consts.DATAMINRPULSE_STATE_TOKEN, None)
@@ -723,17 +808,21 @@ class DataminrPulseUtils:
         :param state: state dictionary to be decrypted
         :return: state dictionary with decrypted token
         """
-        dma_token = state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(consts.DATAMINRPULSE_STATE_DMA_TOKEN)
-        refresh_token = state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(consts.DATAMINRPULSE_STATE_REFRESH_TOKEN)
+        dma_token = state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(
+            consts.DATAMINRPULSE_STATE_DMA_TOKEN
+        )
+        refresh_token = state.get(consts.DATAMINRPULSE_STATE_TOKEN, {}).get(
+            consts.DATAMINRPULSE_STATE_REFRESH_TOKEN
+        )
         try:
             if dma_token:
-                state[consts.DATAMINRPULSE_STATE_TOKEN][consts.DATAMINRPULSE_STATE_DMA_TOKEN] = encryption_helper.decrypt(
-                    dma_token, self._connector.get_asset_id()
+                state[consts.DATAMINRPULSE_STATE_TOKEN][consts.DATAMINRPULSE_STATE_DMA_TOKEN] = (
+                    encryption_helper.decrypt(dma_token, self._connector.get_asset_id())
                 )
             if refresh_token:
-                state[consts.DATAMINRPULSE_STATE_TOKEN][consts.DATAMINRPULSE_STATE_REFRESH_TOKEN] = encryption_helper.decrypt(
-                    refresh_token, self._connector.get_asset_id()
-                )
+                state[consts.DATAMINRPULSE_STATE_TOKEN][
+                    consts.DATAMINRPULSE_STATE_REFRESH_TOKEN
+                ] = encryption_helper.decrypt(refresh_token, self._connector.get_asset_id())
         except Exception as e:
             self._connector.debug_print("Error occurred while decrypting the state file.", e)
             state.pop(consts.DATAMINRPULSE_STATE_TOKEN, None)

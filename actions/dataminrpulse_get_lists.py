@@ -39,7 +39,9 @@ class GetListsAction(BaseAction):
         elif self._connector.util._api_version == "v3":
             endpoint = consts.DATAMINRPULSE_GET_LISTS
 
-        ret_val, response = self._connector.util._make_rest_call_helper(endpoint, self._action_result)
+        ret_val, response = self._connector.util._make_rest_call_helper(
+            endpoint, self._action_result
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
@@ -52,6 +54,8 @@ class GetListsAction(BaseAction):
             for list_data in watchlist_type:
                 self._action_result.add_data(list_data)
 
-        self._action_result.update_summary({"total_watchlists": self._action_result.get_data_size()})
+        self._action_result.update_summary(
+            {"total_watchlists": self._action_result.get_data_size()}
+        )
 
         return self._action_result.set_status(phantom.APP_SUCCESS)

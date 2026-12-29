@@ -59,7 +59,9 @@ class TestOnPollActionV4(unittest.TestCase):
         Mock the get() to return the valid response.
         """
         dataminrpulse_config.v4_set_state_file(dmaToken=True)
-        self.test_json.update({"user_session_token": dataminrpulse_config.get_session_id(self.connector)})
+        self.test_json.update(
+            {"user_session_token": dataminrpulse_config.get_session_id(self.connector)}
+        )
 
         # Mock v4 API response
         mock_get.get(
@@ -71,13 +73,23 @@ class TestOnPollActionV4(unittest.TestCase):
                     "alerts": [
                         {
                             "alertId": "test-on-poll-alert-v4",
-                            "watchlistsMatchedByType": [{"id": "3557389", "type": "topics", "name": "Cyber Alerts"}],
+                            "watchlistsMatchedByType": [
+                                {"id": "3557389", "type": "topics", "name": "Cyber Alerts"}
+                            ],
                             "eventTime": 1757488302315,
                             "source": {"displayName": "test_source", "entityName": "test_source"},
                             "alertType": "Alert",
-                            "metadata": {"cyber": {"threatActors": [{"name": "Test Threat Actor"}], "URL": [{"name": "example.com"}]}},
+                            "metadata": {
+                                "cyber": {
+                                    "threatActors": [{"name": "Test Threat Actor"}],
+                                    "URL": [{"name": "example.com"}],
+                                }
+                            },
                             "headline": "Test alert for v4 on poll",
-                            "publicPost": {"timestamp": "2025-08-11T15:17:26.296Z", "href": "https://example.com/test"},
+                            "publicPost": {
+                                "timestamp": "2025-08-11T15:17:26.296Z",
+                                "href": "https://example.com/test",
+                            },
                         }
                     ]
                 }
@@ -109,13 +121,18 @@ class TestOnPollActionV4(unittest.TestCase):
                     "alerts": [
                         {
                             "alertId": "test-query-on-poll-alert-v4",
-                            "watchlistsMatchedByType": [{"id": "3557389", "type": "topics", "name": "Cyber Alerts"}],
+                            "watchlistsMatchedByType": [
+                                {"id": "3557389", "type": "topics", "name": "Cyber Alerts"}
+                            ],
                             "eventTime": 1757488302315,
                             "source": {"displayName": "test_source", "entityName": "test_source"},
                             "alertType": "Alert",
                             "metadata": {"cyber": {}},
                             "headline": "Test query alert for v4 on poll",
-                            "publicPost": {"timestamp": "2025-08-11T15:17:26.296Z", "href": "https://example.com/query-test"},
+                            "publicPost": {
+                                "timestamp": "2025-08-11T15:17:26.296Z",
+                                "href": "https://example.com/query-test",
+                            },
                         }
                     ]
                 }
@@ -147,13 +164,18 @@ class TestOnPollActionV4(unittest.TestCase):
                     "alerts": [
                         {
                             "alertId": "test-list-on-poll-alert-v4",
-                            "watchlistsMatchedByType": [{"id": "3557389", "type": "topics", "name": "Cyber Alerts"}],
+                            "watchlistsMatchedByType": [
+                                {"id": "3557389", "type": "topics", "name": "Cyber Alerts"}
+                            ],
                             "eventTime": 1757488302315,
                             "source": {"displayName": "test_source", "entityName": "test_source"},
                             "alertType": "Alert",
                             "metadata": {"cyber": {}},
                             "headline": "Test list alert for v4 on poll",
-                            "publicPost": {"timestamp": "2025-08-11T15:17:26.296Z", "href": "https://example.com/list-test"},
+                            "publicPost": {
+                                "timestamp": "2025-08-11T15:17:26.296Z",
+                                "href": "https://example.com/list-test",
+                            },
                         }
                     ]
                 }

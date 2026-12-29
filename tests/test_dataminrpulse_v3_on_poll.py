@@ -57,8 +57,12 @@ class TestOnPollAction(unittest.TestCase):
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
 
-        self.test_json.update({"user_session_token": dataminrpulse_config.get_session_id(self.connector)})
-        self.test_json.get("config").update({"query": "query", "list_names": None, "alert_type": "All", "page_size_for_polling": 40})
+        self.test_json.update(
+            {"user_session_token": dataminrpulse_config.get_session_id(self.connector)}
+        )
+        self.test_json.get("config").update(
+            {"query": "query", "list_names": None, "alert_type": "All", "page_size_for_polling": 40}
+        )
 
         dataminrpulse_config.ALERT_DATA.update({"alertId": str(uuid.uuid4())})
 
@@ -66,7 +70,9 @@ class TestOnPollAction(unittest.TestCase):
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
             status_code=200,
             headers=dataminrpulse_config.DEFAULT_HEADERS,
-            json={"data": {"alerts": [dataminrpulse_config.ALERT_DATA], "from": "from", "to": "to"}},
+            json={
+                "data": {"alerts": [dataminrpulse_config.ALERT_DATA], "from": "from", "to": "to"}
+            },
         )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
@@ -85,15 +91,21 @@ class TestOnPollAction(unittest.TestCase):
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
 
-        self.test_json.update({"user_session_token": dataminrpulse_config.get_session_id(self.connector)})
+        self.test_json.update(
+            {"user_session_token": dataminrpulse_config.get_session_id(self.connector)}
+        )
         dataminrpulse_config.ALERT_DATA.update({"alertId": str(uuid.uuid4())})
-        self.test_json.update({"query": dataminrpulse_config.ALERT_DATA.get("alertId"), "list_names": None})
+        self.test_json.update(
+            {"query": dataminrpulse_config.ALERT_DATA.get("alertId"), "list_names": None}
+        )
 
         mock_get.get(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
             status_code=200,
             headers=dataminrpulse_config.DEFAULT_HEADERS,
-            json={"data": {"alerts": [dataminrpulse_config.ALERT_DATA], "from": "from", "to": "to"}},
+            json={
+                "data": {"alerts": [dataminrpulse_config.ALERT_DATA], "from": "from", "to": "to"}
+            },
         )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
@@ -112,9 +124,13 @@ class TestOnPollAction(unittest.TestCase):
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
 
-        self.test_json.update({"user_session_token": dataminrpulse_config.get_session_id(self.connector)})
+        self.test_json.update(
+            {"user_session_token": dataminrpulse_config.get_session_id(self.connector)}
+        )
         dataminrpulse_config.ALERT_DATA.update({"alertId": str(uuid.uuid4())})
-        self.test_json.update({"query": dataminrpulse_config.ALERT_DATA.get("alertId"), "list_names": "3557389"})
+        self.test_json.update(
+            {"query": dataminrpulse_config.ALERT_DATA.get("alertId"), "list_names": "3557389"}
+        )
 
         mock_get.get(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -138,11 +154,15 @@ class TestOnPollAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
-        self.test_json.get("config").update({"query": "query", "list_names": None, "alert_type": "All", "page_size_for_polling": 40})
+        self.test_json.get("config").update(
+            {"query": "query", "list_names": None, "alert_type": "All", "page_size_for_polling": 40}
+        )
 
         mock_get.return_value.status_code = 401
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"errors": [{"code": 102, "message": "Invalid client Id or client secret"}]}
+        mock_get.return_value.json.return_value = {
+            "errors": [{"code": 102, "message": "Invalid client Id or client secret"}]
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -181,7 +201,9 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertIn("provide either valid 'list names' or 'query'", ret_val["result_data"][0]["message"])
+        self.assertIn(
+            "provide either valid 'list names' or 'query'", ret_val["result_data"][0]["message"]
+        )
 
     @patch("dataminrpulse_utils.requests.get")
     def test_on_poll_alerttype_fail(self, mock_get):
@@ -191,16 +213,27 @@ class TestOnPollAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
-        self.test_json.get("config").update({"list_names": None, "query": "query", "alert_type": "TEST", "page_size_for_polling": 40})
+        self.test_json.get("config").update(
+            {
+                "list_names": None,
+                "query": "query",
+                "alert_type": "TEST",
+                "page_size_for_polling": 40,
+            }
+        )
 
         mock_get.return_value.status_code = 401
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = "Please provide valid value in the 'Alert Type' asset parameter"
+        mock_get.return_value.json.return_value = (
+            "Please provide valid value in the 'Alert Type' asset parameter"
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertIn("provide valid value in the 'Alert Type'", ret_val["result_data"][0]["message"])
+        self.assertIn(
+            "provide valid value in the 'Alert Type'", ret_val["result_data"][0]["message"]
+        )
 
     @patch("dataminrpulse_utils.requests.get")
     def test_on_poll_pagesize_fail(self, mock_get):
@@ -210,7 +243,9 @@ class TestOnPollAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
-        self.test_json.get("config").update({"list_names": None, "query": "query", "alert_type": "All", "page_size_for_polling": -1})
+        self.test_json.get("config").update(
+            {"list_names": None, "query": "query", "alert_type": "All", "page_size_for_polling": -1}
+        )
 
         mock_get.return_value.status_code = 401
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS

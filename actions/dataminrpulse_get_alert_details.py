@@ -42,7 +42,12 @@ class GetAlertDetailsAction(BaseAction):
         endpoint = consts.DATAMINRPULSE_GET_ALERT_V4.format(alert_id=encoded_alert_id)
         parsed_endpoint = urlsplit(endpoint)
         path_segments = parsed_endpoint.path.split("/")
-        if parsed_endpoint.query or parsed_endpoint.fragment or path_segments[:4] != ["", "pulse", "v1", "alerts"] or len(path_segments) != 5:
+        if (
+            parsed_endpoint.query
+            or parsed_endpoint.fragment
+            or path_segments[:4] != ["", "pulse", "v1", "alerts"]
+            or len(path_segments) != 5
+        ):
             raise ValueError("Please provide a valid Dataminr Pulse alert ID")
 
         return endpoint
@@ -53,7 +58,9 @@ class GetAlertDetailsAction(BaseAction):
         artifact_id = self._param.get("artifact_id")
         self._action_result.update_summary({"api_version_used": self._connector.util._api_version})
         if self._connector.util._api_version == "v3":
-            return self._action_result.set_status(phantom.APP_ERROR, "Please use the latest v4 API version to perform this action")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Please use the latest v4 API version to perform this action"
+            )
 
         if alert_id:
             try:
@@ -61,7 +68,9 @@ class GetAlertDetailsAction(BaseAction):
             except ValueError as error:
                 return self._action_result.set_status(phantom.APP_ERROR, str(error))
 
-            ret_val, response = self._connector.util._make_rest_call_helper(endpoint, self._action_result)
+            ret_val, response = self._connector.util._make_rest_call_helper(
+                endpoint, self._action_result
+            )
             if phantom.is_fail(ret_val):
                 return self._action_result.get_status()
 
@@ -75,7 +84,9 @@ class GetAlertDetailsAction(BaseAction):
 
         elif artifact_id:
             base_url = self._connector._get_phantom_base_url()
-            url = consts.DATAMINRPULSE_GET_ARTIFACT_DETAILS.format(instance=base_url, artifact_id=artifact_id)
+            url = consts.DATAMINRPULSE_GET_ARTIFACT_DETAILS.format(
+                instance=base_url, artifact_id=artifact_id
+            )
             ret_val, response = self._connector.util._make_rest_call(url, self._action_result)
             if phantom.is_fail(ret_val):
                 return self._action_result.get_status()
@@ -85,6 +96,10 @@ class GetAlertDetailsAction(BaseAction):
             else:
                 return self._action_result.set_status(phantom.APP_ERROR, "No alert details found")
         else:
-            return self._action_result.set_status(phantom.APP_ERROR, "Please provide either artifact_id or alert_id")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Please provide either artifact_id or alert_id"
+            )
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, "Successfully fetched alert details")
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, "Successfully fetched alert details"
+        )

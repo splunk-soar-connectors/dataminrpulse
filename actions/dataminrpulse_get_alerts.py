@@ -56,14 +56,17 @@ class GetAlertsAction(BaseAction):
             list_id = self._connector.util._get_list_id(self._action_result)
             if not (list_id or query):
                 return self._action_result.set_status(
-                    phantom.APP_ERROR, "Please provide either valid 'list names' in asset configuration parameter or 'query' in action parameter"
+                    phantom.APP_ERROR,
+                    "Please provide either valid 'list names' in asset configuration parameter or 'query' in action parameter",
                 )
 
         from_value = self._param.get("from", None)
         to_value = self._param.get("to", None)
 
         if not (list_id or query):
-            return self._action_result.set_status(phantom.APP_ERROR, "Please provide either 'list id' or 'query' action parameter")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Please provide either 'list id' or 'query' action parameter"
+            )
 
         num = self._param.get("max_alerts", 40)
         ret_val, num = self._connector.util._validate_integer(self._action_result, num, "num", True)
@@ -91,7 +94,9 @@ class GetAlertsAction(BaseAction):
                 }
             )
         # Make rest call to fetch the alerts
-        ret_val, response = self._connector.util._make_rest_call_helper(endpoint, self._action_result, params=params)
+        ret_val, response = self._connector.util._make_rest_call_helper(
+            endpoint, self._action_result, params=params
+        )
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()

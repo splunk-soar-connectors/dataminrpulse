@@ -37,7 +37,10 @@ class TestConnectivityAction(BaseAction):
         base_url = self._connector._get_phantom_base_url()
         url = f"{base_url}{consts.DATAMINRPULSE_SEVERITY_ENDPOINT}"
 
-        _ = requests.request("POST", url, data=json.dumps(consts.DATAMINRPULSE_SEVERITY_PAYLOAD), verify=False)  # nosemgrep
+        # nosemgrep: python.requests.best-practice.use-timeout.use-timeout,python.requests.security.disabled-cert-validation.disabled-cert-validation
+        _ = requests.request(
+            "POST", url, data=json.dumps(consts.DATAMINRPULSE_SEVERITY_PAYLOAD), verify=False
+        )
 
         self._connector.save_progress("Connecting to the endpoint")
 
@@ -55,7 +58,9 @@ class TestConnectivityAction(BaseAction):
         elif self._connector.util._api_version == "v3":
             endpoint = consts.DATAMINRPULSE_GET_LISTS
 
-        ret_val, response = self._connector.util._make_rest_call_helper(endpoint, self._action_result)
+        ret_val, response = self._connector.util._make_rest_call_helper(
+            endpoint, self._action_result
+        )
         if phantom.is_fail(ret_val):
             self._action_result.append_to_message(consts.DATAMINR_V3_V4_API_ERROR_MSG)
             return self._action_result.get_status()

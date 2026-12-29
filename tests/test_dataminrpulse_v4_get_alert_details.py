@@ -62,13 +62,23 @@ class TestGetAlertDetailsAction(unittest.TestCase):
                 "alerts": [
                     {
                         "alertId": "1986897266-1757488294202-3",
-                        "watchlistsMatchedByType": [{"id": "3557389", "type": "topics", "name": "Cyber Alerts"}],
+                        "watchlistsMatchedByType": [
+                            {"id": "3557389", "type": "topics", "name": "Cyber Alerts"}
+                        ],
                         "eventTime": 1757488302315,
                         "source": {"displayName": "test_source", "entityName": "test_source"},
                         "alertType": "Alert",
-                        "metadata": {"cyber": {"threatActors": [{"name": "Test Threat Actor"}], "URL": [{"name": "example.com"}]}},
+                        "metadata": {
+                            "cyber": {
+                                "threatActors": [{"name": "Test Threat Actor"}],
+                                "URL": [{"name": "example.com"}],
+                            }
+                        },
                         "headline": "Test alert details",
-                        "publicPost": {"timestamp": "2025-08-11T15:17:26.296Z", "href": "https://example.com/test"},
+                        "publicPost": {
+                            "timestamp": "2025-08-11T15:17:26.296Z",
+                            "href": "https://example.com/test",
+                        },
                     }
                 ]
             }
@@ -79,7 +89,10 @@ class TestGetAlertDetailsAction(unittest.TestCase):
         self.assertEqual(ret_val["status"], "success")
         self.assertEqual(ret_val["result_data"][0]["message"], "Successfully fetched alert details")
         self.assertEqual(len(ret_val["result_data"][0]["data"]), 1)
-        self.assertEqual(ret_val["result_data"][0]["data"][0]["data"]["alerts"][0]["alertId"], "1986897266-1757488294202-3")
+        self.assertEqual(
+            ret_val["result_data"][0]["data"][0]["data"]["alerts"][0]["alertId"],
+            "1986897266-1757488294202-3",
+        )
 
     @patch("dataminrpulse_utils.requests.get")
     def test_get_alert_details_encodes_alert_id_as_path_segment(self, mock_get):
@@ -101,12 +114,18 @@ class TestGetAlertDetailsAction(unittest.TestCase):
     def test_get_alert_details_rejects_exact_dot_segments(self):
         """Test that path-significant dot segments cannot become alert resources."""
         for alert_id in (".", ".."):
-            with self.subTest(alert_id=alert_id), self.assertRaisesRegex(ValueError, "valid Dataminr Pulse alert ID"):
+            with (
+                self.subTest(alert_id=alert_id),
+                self.assertRaisesRegex(ValueError, "valid Dataminr Pulse alert ID"),
+            ):
                 GetAlertDetailsAction._build_alert_endpoint(alert_id)
 
     def test_get_alert_details_keeps_encoded_dot_segments_inert(self):
         """Test that encoded and double-encoded dots remain one opaque segment."""
-        for alert_id, expected_suffix in (("%2e%2e", "%252e%252e"), ("%252e%252e", "%25252e%25252e")):
+        for alert_id, expected_suffix in (
+            ("%2e%2e", "%252e%252e"),
+            ("%252e%252e", "%25252e%25252e"),
+        ):
             with self.subTest(alert_id=alert_id):
                 endpoint = GetAlertDetailsAction._build_alert_endpoint(alert_id)
                 self.assertEqual(endpoint, f"/pulse/v1/alerts/{expected_suffix}")
@@ -128,11 +147,18 @@ class TestGetAlertDetailsAction(unittest.TestCase):
         mock_get.return_value.json.return_value = {
             "cef": {
                 "alertId": "test-artifact-alert-id",
-                "watchlistsMatchedByType": [{"id": "3557389", "type": "topics", "name": "Cyber Alerts"}],
+                "watchlistsMatchedByType": [
+                    {"id": "3557389", "type": "topics", "name": "Cyber Alerts"}
+                ],
                 "eventTime": 1757488302315,
                 "source": {"displayName": "artifact_source", "entityName": "artifact_source"},
                 "alertType": "Alert",
-                "metadata": {"cyber": {"threatActors": [{"name": "Artifact Threat Actor"}], "URL": [{"name": "artifact-example.com"}]}},
+                "metadata": {
+                    "cyber": {
+                        "threatActors": [{"name": "Artifact Threat Actor"}],
+                        "URL": [{"name": "artifact-example.com"}],
+                    }
+                },
                 "headline": "Test artifact alert details",
             }
         }
@@ -145,7 +171,13 @@ class TestGetAlertDetailsAction(unittest.TestCase):
 
         # Verify artifact API endpoint is called
         expected_url = f"https://127.0.0.1:8443//rest/artifact/12345"
-        mock_get.assert_called_with(expected_url, headers=None, timeout=consts.DATAMINRPULSE_REQUEST_TIMEOUT, params=None, verify=False)
+        mock_get.assert_called_with(
+            expected_url,
+            headers=None,
+            timeout=consts.DATAMINRPULSE_REQUEST_TIMEOUT,
+            params=None,
+            verify=False,
+        )
 
     @patch("dataminrpulse_utils.requests.get")
     def test_get_alert_details_v3_api_fail(self, mock_get):
@@ -174,7 +206,9 @@ class TestGetAlertDetailsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertIn("Please provide either artifact_id or alert_id", ret_val["result_data"][0]["message"])
+        self.assertIn(
+            "Please provide either artifact_id or alert_id", ret_val["result_data"][0]["message"]
+        )
 
         # Verify no API call is made
         mock_get.assert_not_called()
@@ -189,7 +223,10 @@ class TestGetAlertDetailsAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 401
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"error": "unauthorized", "message": "Invalid token"}
+        mock_get.return_value.json.return_value = {
+            "error": "unauthorized",
+            "message": "Invalid token",
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -205,7 +242,10 @@ class TestGetAlertDetailsAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 500
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"error": "internal_server_error", "message": "Internal server error occurred"}
+        mock_get.return_value.json.return_value = {
+            "error": "internal_server_error",
+            "message": "Internal server error occurred",
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

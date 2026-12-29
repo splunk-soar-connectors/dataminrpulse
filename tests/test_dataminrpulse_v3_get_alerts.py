@@ -51,16 +51,22 @@ class TestGetAlertsAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": "3557389", "query": "1247060284", "from": None, "to": None, "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": "3557389", "query": "1247060284", "from": None, "to": None, "num": 1}
+        ]
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"data": {"alerts": ["dummy_data"], "from": "dummy_from", "to": "dummy_to"}}
+        mock_get.return_value.json.return_value = {
+            "data": {"alerts": ["dummy_data"], "from": "dummy_from", "to": "dummy_to"}
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1"
+        )
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -87,11 +93,15 @@ class TestGetAlertsAction(unittest.TestCase):
         Patch the get() to return the unauthorized response.
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": "3557389", "query": "1247060284", "from": None, "to": None, "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": "3557389", "query": "1247060284", "from": None, "to": None, "num": 1}
+        ]
 
         mock_get.return_value.status_code = 401
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"errors": [{"code": 102, "message": "Invalid client Id or client secret"}]}
+        mock_get.return_value.json.return_value = {
+            "errors": [{"code": 102, "message": "Invalid client Id or client secret"}]
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -123,16 +133,22 @@ class TestGetAlertsAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": "3557389", "query": None, "from": None, "to": None, "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": "3557389", "query": None, "from": None, "to": None, "num": 1}
+        ]
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"data": {"alerts": ["dummy_data"], "from": "dummy_from", "to": "dummy_to"}}
+        mock_get.return_value.json.return_value = {
+            "data": {"alerts": ["dummy_data"], "from": "dummy_from", "to": "dummy_to"}
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1"
+        )
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -160,11 +176,22 @@ class TestGetAlertsAction(unittest.TestCase):
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
 
-        self.test_json["parameters"] = [{"list_id": None, "query": None, "from": None, "to": None, "num": 1, "use_asset_configured_lists": True}]
+        self.test_json["parameters"] = [
+            {
+                "list_id": None,
+                "query": None,
+                "from": None,
+                "to": None,
+                "num": 1,
+                "use_asset_configured_lists": True,
+            }
+        ]
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"data": {"alerts": ["dummy_data"], "from": "dummy_from", "to": "dummy_to"}}
+        mock_get.return_value.json.return_value = {
+            "data": {"alerts": ["dummy_data"], "from": "dummy_from", "to": "dummy_to"}
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -184,7 +211,16 @@ class TestGetAlertsAction(unittest.TestCase):
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
         self.test_json["config"]["list_names"] = "test1"
-        self.test_json["parameters"] = [{"list_id": None, "query": None, "from": None, "to": None, "num": 1, "use_asset_configured_lists": True}]
+        self.test_json["parameters"] = [
+            {
+                "list_id": None,
+                "query": None,
+                "from": None,
+                "to": None,
+                "num": 1,
+                "use_asset_configured_lists": True,
+            }
+        ]
 
         get_response_1 = requests.Response()
         get_response_1._content = json.dumps(dataminrpulse_config.JSON_DATA).encode()
@@ -202,7 +238,9 @@ class TestGetAlertsAction(unittest.TestCase):
         ret_val = json.loads(ret_val)
 
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 0")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 0"
+        )
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -231,7 +269,14 @@ class TestGetAlertsAction(unittest.TestCase):
         dataminrpulse_config.set_state_file(dmaToken=True)
         self.test_json["config"]["list_names"] = "test1"
         self.test_json["parameters"] = [
-            {"list_id": ",,,", "query": None, "from": None, "to": None, "num": 1, "use_asset_configured_lists": True}
+            {
+                "list_id": ",,,",
+                "query": None,
+                "from": None,
+                "to": None,
+                "num": 1,
+                "use_asset_configured_lists": True,
+            }
         ]
 
         get_response_1 = requests.Response()
@@ -250,7 +295,9 @@ class TestGetAlertsAction(unittest.TestCase):
         ret_val = json.loads(ret_val)
 
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 0")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 0"
+        )
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -277,16 +324,22 @@ class TestGetAlertsAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": None, "query": "1247060284", "from": None, "to": None, "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": None, "query": "1247060284", "from": None, "to": None, "num": 1}
+        ]
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"data": {"alerts": ["dummy_data"], "from": "dummy_from", "to": "dummy_to"}}
+        mock_get.return_value.json.return_value = {
+            "data": {"alerts": ["dummy_data"], "from": "dummy_from", "to": "dummy_to"}
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1"
+        )
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -329,12 +382,16 @@ class TestGetAlertsAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"data": {"alerts": ["dummy_data"], "from": "dummy_from", "to": "dummy_to"}}
+        mock_get.return_value.json.return_value = {
+            "data": {"alerts": ["dummy_data"], "from": "dummy_from", "to": "dummy_to"}
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1"
+        )
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -381,12 +438,16 @@ class TestGetAlertsAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"data": {"alerts": ["dummy_data"], "from": "dummy_from", "to": "dummy_to"}}
+        mock_get.return_value.json.return_value = {
+            "data": {"alerts": ["dummy_data"], "from": "dummy_from", "to": "dummy_to"}
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1"
+        )
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -417,7 +478,9 @@ class TestGetAlertsAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": "123", "query": None, "from": None, "to": None, "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": "123", "query": None, "from": None, "to": None, "num": 1}
+        ]
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
@@ -432,7 +495,9 @@ class TestGetAlertsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 0")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 0"
+        )
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -459,11 +524,15 @@ class TestGetAlertsAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": "123", "query": None, "from": None, "to": None, "num": -1}]
+        self.test_json["parameters"] = [
+            {"list_id": "123", "query": None, "from": None, "to": None, "num": -1}
+        ]
 
         mock_get.return_value.status_code = 400
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = "Please provide a valid non-negative integer value in the 'Max Alerts' parameter"
+        mock_get.return_value.json.return_value = (
+            "Please provide a valid non-negative integer value in the 'Max Alerts' parameter"
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -481,12 +550,17 @@ class TestGetAlertsAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": None, "query": None, "from": None, "to": None, "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": None, "query": None, "from": None, "to": None, "num": 1}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Please provide either 'list id' or 'query' action parameter")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            "Please provide either 'list id' or 'query' action parameter",
+        )
 
     @patch("dataminrpulse_utils.requests.get")
     def test_get_alerts_to_from_both_fail(self, mock_get):
@@ -516,12 +590,17 @@ class TestGetAlertsAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 400
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = "Error message: Only one of 'from' and 'to' can be present"
+        mock_get.return_value.json.return_value = (
+            "Error message: Only one of 'from' and 'to' can be present"
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Error from server. Error message: Only one of 'from' and 'to' can be present")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            "Error from server. Error message: Only one of 'from' and 'to' can be present",
+        )
 
     @patch("dataminrpulse_utils.requests.get")
     def test_get_alerts_invalid_from_fail(self, mock_get):
@@ -531,11 +610,15 @@ class TestGetAlertsAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": "3557389", "query": None, "from": "abc", "to": None, "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": "3557389", "query": None, "from": "abc", "to": None, "num": 1}
+        ]
 
         mock_get.return_value.status_code = 400
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = 'Error message: Unable to decode "from" cursor, invalid format'
+        mock_get.return_value.json.return_value = (
+            'Error message: Unable to decode "from" cursor, invalid format'
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -553,13 +636,20 @@ class TestGetAlertsAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         dataminrpulse_config.set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": "3557389", "query": None, "from": None, "to": "abc", "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": "3557389", "query": None, "from": None, "to": "abc", "num": 1}
+        ]
 
         mock_get.return_value.status_code = 400
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = 'Error message: Unable to decode "to" cursor, invalid format'
+        mock_get.return_value.json.return_value = (
+            'Error message: Unable to decode "to" cursor, invalid format'
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], 'Error from server. Error message: Unable to decode "to" cursor, invalid format')
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            'Error from server. Error message: Unable to decode "to" cursor, invalid format',
+        )

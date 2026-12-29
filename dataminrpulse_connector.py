@@ -61,7 +61,9 @@ class DataminrPulseConnector(BaseConnector):
         self.util = DataminrPulseUtils(self)
         api_version = self.state.get(consts.DATAMINRPULSE_STATE_API_VERSION, None)
         if api_version and api_version != self.util._api_version:
-            self.debug_print(f"API version is changed from {api_version} to {self.util._api_version} hence resetting state file")
+            self.debug_print(
+                f"API version is changed from {api_version} to {self.util._api_version} hence resetting state file"
+            )
             self.state = {"app_version": self.get_app_json().get("app_version")}
             self.is_state_updated = True
 
@@ -139,7 +141,13 @@ def main():  # pragma: no cover
             headers["Referer"] = login_url
 
             print("Logging into Platform to get the session id")
-            r2 = requests.post(login_url, verify=verify, data=data, headers=headers, timeout=consts.DATAMINRPULSE_REQUEST_TIMEOUT)
+            r2 = requests.post(
+                login_url,
+                verify=verify,
+                data=data,
+                headers=headers,
+                timeout=consts.DATAMINRPULSE_REQUEST_TIMEOUT,
+            )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
             print("Unable to get session id from the platform. Error: " + str(e))

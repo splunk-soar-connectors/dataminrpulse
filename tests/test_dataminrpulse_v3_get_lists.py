@@ -55,7 +55,11 @@ class TestGetListsAction(unittest.TestCase):
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
         mock_get.return_value.json.return_value = {
-            "watchlists": {"TOPIC": [{"data": "dummy_data"}], "CUSTOM": [{"data": "dummy_data"}], "COMPANY": [{"data": "dummy_data"}]}
+            "watchlists": {
+                "TOPIC": [{"data": "dummy_data"}],
+                "CUSTOM": [{"data": "dummy_data"}],
+                "COMPANY": [{"data": "dummy_data"}],
+            }
         }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
@@ -85,7 +89,9 @@ class TestGetListsAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 401
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"errors": [{"code": 102, "message": "Invalid client Id or client secret"}]}
+        mock_get.return_value.json.return_value = {
+            "errors": [{"code": 102, "message": "Invalid client Id or client secret"}]
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

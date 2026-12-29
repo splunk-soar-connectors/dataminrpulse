@@ -39,7 +39,11 @@ DEFAULT_HEADERS = {"Content-Type": CONTENT_TYPE}
 STATE_FILE_PATH = f"/opt/phantom/local_data/app_states/8630b723-b317-4765-b923-5be5229c71d1/{DEFAULT_ASSET_ID}_state.json"
 ACTION_HEADER = {"Authorization": "Dmauth <dummy_token>"}
 TOKEN_HEADER = {"Content-Type": "application/x-www-form-urlencoded"}
-TOKEN_DATA = {"client_id": "<client_id>", "client_secret": "<dummy_client_secret>", "grant_type": "api_key"}
+TOKEN_DATA = {
+    "client_id": "<client_id>",
+    "client_secret": "<dummy_client_secret>",
+    "grant_type": "api_key",
+}
 
 cipher_text = encryption_helper.encrypt("<dummy_client_secret>", DEFAULT_ASSET_ID)
 CLIENT_SECRET_DUMMY_ENCRYPTED = encryption_helper.encrypt("test_value", DEFAULT_ASSET_ID)
@@ -60,10 +64,17 @@ V4_QUERY = "9374245408687001916"
 V4_PAGE_SIZE = 1
 V4_ALERT_TYPE = "All"
 V4_DEFAULT_HEADERS = {"Content-Type": CONTENT_TYPE, "X-Application-Name": "splunk_soar"}
-V4_TOKEN_HEADER = {"Content-Type": "application/x-www-form-urlencoded", "X-Application-Name": "splunk_soar"}
+V4_TOKEN_HEADER = {
+    "Content-Type": "application/x-www-form-urlencoded",
+    "X-Application-Name": "splunk_soar",
+}
 V4_ACTION_HEADER = {"Authorization": "Bearer <dummy_token>", "X-Application-Name": "splunk_soar"}
 V4_STATE_FILE_PATH = f"/opt/phantom/local_data/app_states/8630b723-b317-4765-b923-5be5229c71d1/{V4_DEFAULT_ASSET_ID}_state.json"
-V4_TOKEN_DATA = {"client_id": V4_CLIENT_ID, "client_secret": V4_CLIENT_SECRET, "grant_type": "api_key"}
+V4_TOKEN_DATA = {
+    "client_id": V4_CLIENT_ID,
+    "client_secret": V4_CLIENT_SECRET,
+    "grant_type": "api_key",
+}
 
 
 # Encrypt v4 client secret for testing
@@ -85,7 +96,12 @@ TEST_JSON = {
         "alert_type": ALERT_TYPE,
         "list_names": LIST_NAMES,
     },
-    "ingest": {"container_label": "test", "interval_mins": "1", "poll": False, "polling_strategy": "off"},
+    "ingest": {
+        "container_label": "test",
+        "interval_mins": "1",
+        "poll": False,
+        "polling_strategy": "off",
+    },
     "main_module": "dataminrpulse_connector.py",
     "debug_level": 3,
     "dec_key": DEFAULT_ASSET_ID,
@@ -109,7 +125,12 @@ TEST_JSON_V4 = {
         "alert_type": V4_ALERT_TYPE,
         "list_names": V4_LIST_NAMES,
     },
-    "ingest": {"container_label": "test", "interval_mins": "1", "poll": False, "polling_strategy": "off"},
+    "ingest": {
+        "container_label": "test",
+        "interval_mins": "1",
+        "poll": False,
+        "polling_strategy": "off",
+    },
     "main_module": "dataminrpulse_connector.py",
     "debug_level": 3,
     "dec_key": V4_DEFAULT_ASSET_ID,
@@ -119,7 +140,13 @@ TEST_JSON_V4 = {
 JSON_DATA = {
     "watchlists": {
         "TOPIC": [
-            {"id": 3557389, "type": "TOPIC", "name": "test1", "description": "", "properties": {"watchlistColor": "darkblue"}},
+            {
+                "id": 3557389,
+                "type": "TOPIC",
+                "name": "test1",
+                "description": "",
+                "properties": {"watchlistColor": "darkblue"},
+            },
         ],
     }
 }
@@ -129,7 +156,9 @@ FILE_DATA = {
         "cyber": {
             "URLs": ["test[.]com", "test2[.]edu"],
             "addresses": [{"ip": "0.0.0[.]0", "port": "1977"}],
-            "hashes": ["012345678907bc0f57057899d9ec929cee0aeee7769b75baa8faf26025c"],  # pragma: allowlist secret
+            "hashes": [
+                "012345678907bc0f57057899d9ec929cee0aeee7769b75baa8faf26025c"  # pragma: allowlist secret
+            ],
         }
     }
 }
@@ -140,7 +169,9 @@ ALERT_DATA = {
     "metadata": {
         "cyber": {
             "addresses": [{"ip": "77.73.133[.]62"}],
-            "hashes": ["5f85677bb01576b77bc0f57057899d9ec929cee0aeee7769b75baa8faf26025c"],  # pragma: allowlist secret
+            "hashes": [
+                "5f85677bb01576b77bc0f57057899d9ec929cee0aeee7769b75baa8faf26025c"  # pragma: allowlist secret
+            ],
             "malwares": ["Redline stealer"],
         }
     },
@@ -153,7 +184,9 @@ ALERT_DATA_CEF = {
         {
             "cyber": {
                 "addresses": [{"ip": "77.73.133[.]62"}],
-                "hashes": ["5f85677bb01576b77bc0f57057899d9ec929cee0aeee7769b75baa8faf26025c"],  # pragma: allowlist secret
+                "hashes": [
+                    "5f85677bb01576b77bc0f57057899d9ec929cee0aeee7769b75baa8faf26025c",  # pragma: allowlist secret
+                ],
                 "malwares": ["Redline stealer"],
             }
         }
@@ -167,10 +200,14 @@ TOKEN_DUMMY_DMA_TOKEN_2 = "dummy value 2"
 TOKEN_DUMMY_REFRESH_TOKEN_2 = "dummy value 2"
 
 TOKEN_DUMMY_DMA_CIPHER_1 = encryption_helper.encrypt(TOKEN_DUMMY_DMA_TOKEN_1, DEFAULT_ASSET_ID)
-TOKEN_DUMMY_REFRESH_CIPHER_1 = encryption_helper.encrypt(TOKEN_DUMMY_REFRESH_TOKEN_1, DEFAULT_ASSET_ID)
+TOKEN_DUMMY_REFRESH_CIPHER_1 = encryption_helper.encrypt(
+    TOKEN_DUMMY_REFRESH_TOKEN_1, DEFAULT_ASSET_ID
+)
 
 TOKEN_DUMMY_DMA_CIPHER_2 = encryption_helper.encrypt(TOKEN_DUMMY_DMA_TOKEN_2, DEFAULT_ASSET_ID)
-TOKEN_DUMMY_REFRESH_CIPHER_2 = encryption_helper.encrypt(TOKEN_DUMMY_REFRESH_TOKEN_2, DEFAULT_ASSET_ID)
+TOKEN_DUMMY_REFRESH_CIPHER_2 = encryption_helper.encrypt(
+    TOKEN_DUMMY_REFRESH_TOKEN_2, DEFAULT_ASSET_ID
+)
 session_id = None
 
 

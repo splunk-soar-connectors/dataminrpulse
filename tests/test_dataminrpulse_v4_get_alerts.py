@@ -50,7 +50,9 @@ class TestGetAlertsActionV4(unittest.TestCase):
         Mock the get() to return the valid response.
         """
         dataminrpulse_config.v4_set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": "4773235", "query": None, "from": None, "to": None, "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": "4773235", "query": None, "from": None, "to": None, "num": 1}
+        ]
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
@@ -60,9 +62,18 @@ class TestGetAlertsActionV4(unittest.TestCase):
             "nextPage": "/v1/alerts?lists=4773235&from=H4sIAAAAAAAA...",
             "alerts": [
                 {
-                    "metadata": {"cyber": {"threatActors": [{"name": "Test Threat Actor"}], "URL": [{"name": "example.com"}]}},
+                    "metadata": {
+                        "cyber": {
+                            "threatActors": [{"name": "Test Threat Actor"}],
+                            "URL": [{"name": "example.com"}],
+                        }
+                    },
                     "headline": "Test alert headline for v4 API",
-                    "publicPost": {"timestamp": "2025-08-11T15:17:26.296Z", "href": "https://example.com/test", "media": []},
+                    "publicPost": {
+                        "timestamp": "2025-08-11T15:17:26.296Z",
+                        "href": "https://example.com/test",
+                        "media": [],
+                    },
                     "alertId": "test-alert-id-v4",
                     "alertType": "Alert",
                 }
@@ -72,7 +83,9 @@ class TestGetAlertsActionV4(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Api version used: v4, Total alerts: 1")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Api version used: v4, Total alerts: 1"
+        )
 
         # Verify v4 API endpoint is called
         mock_get.assert_called_with(
@@ -87,7 +100,9 @@ class TestGetAlertsActionV4(unittest.TestCase):
     def test_get_alerts_v4_with_query_pass(self, mock_get):
         """Test the valid case for the get alerts action with query parameter for v4 API."""
         dataminrpulse_config.v4_set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": None, "query": "test_query_v4", "from": None, "to": None, "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": None, "query": "test_query_v4", "from": None, "to": None, "num": 1}
+        ]
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
@@ -98,7 +113,10 @@ class TestGetAlertsActionV4(unittest.TestCase):
                 {
                     "metadata": {"cyber": {}},
                     "headline": "Test query alert for v4 API",
-                    "publicPost": {"timestamp": "2025-08-11T15:17:26.296Z", "href": "https://example.com/query-test"},
+                    "publicPost": {
+                        "timestamp": "2025-08-11T15:17:26.296Z",
+                        "href": "https://example.com/query-test",
+                    },
                     "alertId": "test-query-alert-id-v4",
                     "alertType": "Alert",
                 }
@@ -108,13 +126,21 @@ class TestGetAlertsActionV4(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Api version used: v4, Total alerts: 1")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Api version used: v4, Total alerts: 1"
+        )
 
         mock_get.assert_called_with(
             f"https://api.dataminr.com/pulse/v1/alerts",
             timeout=consts.DATAMINRPULSE_REQUEST_TIMEOUT,
             headers=dataminrpulse_config.V4_ACTION_HEADER,
-            params={"lists": None, "query": "test_query_v4", "from": None, "to": None, "pageSize": 40},
+            params={
+                "lists": None,
+                "query": "test_query_v4",
+                "from": None,
+                "to": None,
+                "pageSize": 40,
+            },
             verify=False,
         )
 
@@ -122,7 +148,9 @@ class TestGetAlertsActionV4(unittest.TestCase):
     def test_get_alerts_v4_with_pagination_pass(self, mock_get):
         """Test the valid case for the get alerts action with pagination for v4 API."""
         dataminrpulse_config.v4_set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": "4773235", "query": None, "from": None, "to": None, "num": 100}]
+        self.test_json["parameters"] = [
+            {"list_id": "4773235", "query": None, "from": None, "to": None, "num": 100}
+        ]
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
@@ -135,7 +163,9 @@ class TestGetAlertsActionV4(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Api version used: v4, Total alerts: 0")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Api version used: v4, Total alerts: 0"
+        )
 
         mock_get.assert_called_with(
             f"https://api.dataminr.com/pulse/v1/alerts",
@@ -149,11 +179,16 @@ class TestGetAlertsActionV4(unittest.TestCase):
     def test_get_alerts_v4_fail_unauthorized(self, mock_get):
         """Test the fail case for the get alerts action with unauthorized error for v4 API."""
         dataminrpulse_config.v4_set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": "4773235", "query": None, "from": None, "to": None, "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": "4773235", "query": None, "from": None, "to": None, "num": 1}
+        ]
 
         mock_get.return_value.status_code = 401
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"error": "Unauthorized", "message": "Invalid token"}
+        mock_get.return_value.json.return_value = {
+            "error": "Unauthorized",
+            "message": "Invalid token",
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -163,11 +198,16 @@ class TestGetAlertsActionV4(unittest.TestCase):
     def test_get_alerts_v4_fail_bad_request(self, mock_get):
         """Test the fail case for the get alerts action with bad request error for v4 API."""
         dataminrpulse_config.v4_set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": "invalid_list", "query": None, "from": None, "to": None, "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": "invalid_list", "query": None, "from": None, "to": None, "num": 1}
+        ]
 
         mock_get.return_value.status_code = 400
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"error": "Bad Request", "message": "Invalid list ID"}
+        mock_get.return_value.json.return_value = {
+            "error": "Bad Request",
+            "message": "Invalid list ID",
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -177,16 +217,24 @@ class TestGetAlertsActionV4(unittest.TestCase):
     def test_get_alerts_v4_empty_response(self, mock_get):
         """Test the case where v4 API returns empty alerts."""
         dataminrpulse_config.v4_set_state_file(dmaToken=True)
-        self.test_json["parameters"] = [{"list_id": "4773235", "query": None, "from": None, "to": None, "num": 1}]
+        self.test_json["parameters"] = [
+            {"list_id": "4773235", "query": None, "from": None, "to": None, "num": 1}
+        ]
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"previousPage": None, "nextPage": None, "alerts": []}
+        mock_get.return_value.json.return_value = {
+            "previousPage": None,
+            "nextPage": None,
+            "alerts": [],
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Api version used: v4, Total alerts: 0")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Api version used: v4, Total alerts: 0"
+        )
 
 
 if __name__ == "__main__":

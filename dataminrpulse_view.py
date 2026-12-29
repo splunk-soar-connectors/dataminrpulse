@@ -448,9 +448,18 @@ def _get_api_version_from_results(all_app_runs):
 def _get_template_for_action(action_name, api_version):
     """Get the appropriate HTML template based on action and API version."""
     template_mapping = {
-        "get alerts": {"v3": "dataminrpulse_get_alerts.html", "v4": "dataminrpulse_get_alerts_v4.html"},
-        "get lists": {"v3": "dataminrpulse_get_lists.html", "v4": "dataminrpulse_get_lists_v4.html"},
-        "get alert details": {"v3": "dataminrpulse_get_alert_details_v4.html", "v4": "dataminrpulse_get_alert_details_v4.html"},
+        "get alerts": {
+            "v3": "dataminrpulse_get_alerts.html",
+            "v4": "dataminrpulse_get_alerts_v4.html",
+        },
+        "get lists": {
+            "v3": "dataminrpulse_get_lists.html",
+            "v4": "dataminrpulse_get_lists_v4.html",
+        },
+        "get alert details": {
+            "v3": "dataminrpulse_get_alert_details_v4.html",
+            "v4": "dataminrpulse_get_alert_details_v4.html",
+        },
     }
 
     # Get template for the specific version, fallback to v3 if not found

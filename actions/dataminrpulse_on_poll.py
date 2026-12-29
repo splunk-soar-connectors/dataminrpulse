@@ -37,7 +37,9 @@ class OnPollAction(BaseAction):
         self._connector.save_progress("Executing Polling")
 
         list_id = self._connector.util._get_list_id(self._action_result)
-        list_id_in_state_file = self._connector.state.get(consts.DATAMINRPULSE_STATE_LIST_ID_VALUE, None)
+        list_id_in_state_file = self._connector.state.get(
+            consts.DATAMINRPULSE_STATE_LIST_ID_VALUE, None
+        )
 
         if list_id_in_state_file != list_id:
             self._connector.is_state_updated = True
@@ -56,7 +58,9 @@ class OnPollAction(BaseAction):
 
         alert_type = self._connector.config.get("alert_type", "All")
         if alert_type not in consts.DATAMINRPULSE_ALERT_TYPE_VALUE:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_INVALID_PARAMETER_VALUE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.DATAMINRPULSE_ERROR_INVALID_PARAMETER_VALUE
+            )
 
         # Prepare query parameters
         params = {
@@ -81,19 +85,25 @@ class OnPollAction(BaseAction):
                 }
             )
 
-        if not self._connector.is_poll_now() and self._connector.state.get(consts.DATAMINRPULSE_STATE_TO_VALUE, None):
+        if not self._connector.is_poll_now() and self._connector.state.get(
+            consts.DATAMINRPULSE_STATE_TO_VALUE, None
+        ):
             # To fetch new alerts, we assign to's value in from
             from_value = self._connector.state[consts.DATAMINRPULSE_STATE_TO_VALUE]
             params.update({"from": from_value})
 
         # Polling
-        ret_val, response = self._connector.util._make_rest_call_helper(endpoint, self._action_result, params=params)
+        ret_val, response = self._connector.util._make_rest_call_helper(
+            endpoint, self._action_result, params=params
+        )
         if phantom.is_fail(ret_val):
             msg = self._action_result.get_message()
             if msg and (consts.DATAMINRPULSE_DECODE_FROM_ERROR in msg):
                 self._connector.state.pop(consts.DATAMINRPULSE_STATE_TO_VALUE, None)
                 self._connector.state.pop(consts.DATAMINRPULSE_STATE_FROM_VALUE, None)
-                self._connector.debug_print("Error occurred with decoding 'from'. Reset 'from' and 'to' values from state file")
+                self._connector.debug_print(
+                    "Error occurred with decoding 'from'. Reset 'from' and 'to' values from state file"
+                )
                 self._connector.is_state_updated = True
             return self._action_result.get_status()
 
@@ -145,16 +155,24 @@ class OnPollAction(BaseAction):
         self._connector.save_progress(f"Total alerts fetched: {total_alerts}")
         if not total_alerts:
             self._connector.debug_print("No alerts found")
-            return self._action_result.set_status(phantom.APP_SUCCESS, consts.DATAMINRPULSE_ACTION_EMPTY_ALERTS)
+            return self._action_result.set_status(
+                phantom.APP_SUCCESS, consts.DATAMINRPULSE_ACTION_EMPTY_ALERTS
+            )
 
         if self._connector.is_poll_now():
-            self._connector.save_progress("Ingesting all possible artifacts (ignoring maximum artifacts value) for POLL NOW")
+            self._connector.save_progress(
+                "Ingesting all possible artifacts (ignoring maximum artifacts value) for POLL NOW"
+            )
 
         for index, alert in enumerate(
             reversed(alerts)
         ):  # Traverse alerts in reverse order to ensure older alerts are processed first, so the latest alerts appear first after ingestion
             try:
-                self._connector.send_progress("Processing alert # {} with Alert ID ending in: {}".format(index + 1, alert["alertId"][-10:]))
+                self._connector.send_progress(
+                    "Processing alert # {} with Alert ID ending in: {}".format(
+                        index + 1, alert["alertId"][-10:]
+                    )
+                )
                 ret_val = self._connector.util._process_alert_data(self._action_result, alert)
                 if phantom.is_fail(ret_val):
                     failed_alert_ids += 1
@@ -165,9 +183,13 @@ class OnPollAction(BaseAction):
             except Exception as e:
                 failed_alert_ids += 1
                 error_msg = self._connector.util._get_error_message_from_exception(e)
-                self._connector.save_progress(f"Exception occurred while processing alert ID: {alert.get('alertId')}. {error_msg}")
+                self._connector.save_progress(
+                    f"Exception occurred while processing alert ID: {alert.get('alertId')}. {error_msg}"
+                )
 
         if failed_alert_ids == total_alerts:
-            return self._action_result.set_status(phantom.APP_ERROR, "Error occurred while processing all the alert IDs")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Error occurred while processing all the alert IDs"
+            )
 
         return self._action_result.set_status(phantom.APP_SUCCESS)

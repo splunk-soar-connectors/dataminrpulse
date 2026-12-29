@@ -51,7 +51,11 @@ class TestConnectivityAction(unittest.TestCase):
         """
         mock_post.return_value.status_code = 200
         mock_post.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_post.return_value.json.return_value = {"dmaToken": "dummy_token", "refreshToken": "dummy_refresh_token", "expire": "expire"}
+        mock_post.return_value.json.return_value = {
+            "dmaToken": "dummy_token",
+            "refreshToken": "dummy_refresh_token",
+            "expire": "expire",
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -77,7 +81,9 @@ class TestConnectivityAction(unittest.TestCase):
         """
         mock_post.return_value.status_code = 401
         mock_post.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_post.return_value.json.return_value = {"errors": [{"code": 103, "message": "Authentication error. Invalid token"}]}
+        mock_post.return_value.json.return_value = {
+            "errors": [{"code": 103, "message": "Authentication error. Invalid token"}]
+        }
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
@@ -102,9 +108,13 @@ class TestConnectivityAction(unittest.TestCase):
         """
         mock_post.return_value.status_code = 401
         mock_post.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_post.return_value.json.return_value = {"errors": [{"code": 102, "message": "Invalid client Id or client secret"}]}
+        mock_post.return_value.json.return_value = {
+            "errors": [{"code": 102, "message": "Invalid client Id or client secret"}]
+        }
 
-        self.test_json["config"]["client_secret"] = dataminrpulse_config.CLIENT_SECRET_DUMMY_ENCRYPTED
+        self.test_json["config"]["client_secret"] = (
+            dataminrpulse_config.CLIENT_SECRET_DUMMY_ENCRYPTED
+        )
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
@@ -130,7 +140,9 @@ class TestConnectivityAction(unittest.TestCase):
         """
         mock_post.return_value.status_code = 401
         mock_post.return_value.headers = dataminrpulse_config.DEFAULT_HEADERS
-        mock_post.return_value.json.return_value = {"errors": [{"code": 102, "message": "Invalid client Id or client secret"}]}
+        mock_post.return_value.json.return_value = {
+            "errors": [{"code": 102, "message": "Invalid client Id or client secret"}]
+        }
 
         self.test_json["config"]["client_id"] = dataminrpulse_config.CLIENT_DUMMY_ACTUAL
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
