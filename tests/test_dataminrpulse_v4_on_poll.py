@@ -25,7 +25,6 @@ import unittest
 
 import phantom.base_connector as base_conn
 
-
 try:
     import requests_mock
 except ImportError:
@@ -65,7 +64,7 @@ class TestOnPollActionV4(unittest.TestCase):
 
         # Mock v4 API response
         mock_get.get(
-            f"https://api.dataminr.com/pulse/v1/alerts",
+            "https://api.dataminr.com/pulse/v1/alerts",
             status_code=200,
             headers=dataminrpulse_config.V4_DEFAULT_HEADERS,
             json={
@@ -113,7 +112,7 @@ class TestOnPollActionV4(unittest.TestCase):
         self.test_json["config"]["query"] = "test_query_v4"
 
         mock_get.get(
-            f"https://api.dataminr.com/pulse/v1/alerts",
+            "https://api.dataminr.com/pulse/v1/alerts",
             status_code=200,
             headers=dataminrpulse_config.V4_DEFAULT_HEADERS,
             json={
@@ -156,7 +155,7 @@ class TestOnPollActionV4(unittest.TestCase):
 
         # Mock get alerts call
         mock_get.get(
-            f"https://api.dataminr.com/pulse/v1/alerts",
+            "https://api.dataminr.com/pulse/v1/alerts",
             status_code=200,
             headers=dataminrpulse_config.V4_DEFAULT_HEADERS,
             json={
@@ -194,7 +193,7 @@ class TestOnPollActionV4(unittest.TestCase):
         dataminrpulse_config.v4_set_state_file(dmaToken=True)
 
         mock_get.get(
-            f"https://api.dataminr.com/pulse/v1/alerts",
+            "https://api.dataminr.com/pulse/v1/alerts",
             status_code=401,
             headers=dataminrpulse_config.V4_DEFAULT_HEADERS,
             json={"error": "Unauthorized", "message": "Invalid token"},

@@ -64,7 +64,7 @@ class TestConnectivityAction(unittest.TestCase):
         self.assertEqual(ret_val["status"], "success")
 
         mock_post.assert_called_with(
-            f"https://gateway.dataminr.com/auth/2/token",
+            "https://gateway.dataminr.com/auth/2/token",
             headers=dataminrpulse_config.TOKEN_HEADER,
             data=dataminrpulse_config.TOKEN_DATA,
             params=None,
@@ -91,7 +91,7 @@ class TestConnectivityAction(unittest.TestCase):
         self.assertEqual(ret_val["status"], "failed")
 
         mock_post.assert_called_with(
-            f"https://gateway.dataminr.com/auth/2/token",
+            "https://gateway.dataminr.com/auth/2/token",
             headers=dataminrpulse_config.TOKEN_HEADER,
             data=dataminrpulse_config.TOKEN_DATA,
             params=None,
@@ -123,7 +123,7 @@ class TestConnectivityAction(unittest.TestCase):
 
         dataminrpulse_config.TOKEN_DATA["client_secret"] = dataminrpulse_config.CLIENT_DUMMY_ACTUAL
         mock_post.assert_called_with(
-            f"https://gateway.dataminr.com/auth/2/token",
+            "https://gateway.dataminr.com/auth/2/token",
             timeout=consts.DATAMINRPULSE_REQUEST_TIMEOUT,
             verify=False,
             params=None,
@@ -154,7 +154,7 @@ class TestConnectivityAction(unittest.TestCase):
 
         dataminrpulse_config.TOKEN_DATA["client_id"] = dataminrpulse_config.CLIENT_DUMMY_ACTUAL
         mock_post.assert_called_with(
-            f"https://gateway.dataminr.com/auth/2/token",
+            "https://gateway.dataminr.com/auth/2/token",
             timeout=consts.DATAMINRPULSE_REQUEST_TIMEOUT,
             verify=False,
             params=None,

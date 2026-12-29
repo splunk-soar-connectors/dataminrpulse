@@ -170,7 +170,7 @@ class TestGetAlertDetailsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_data"][0]["data"][0]["alertId"], "test-artifact-alert-id")
 
         # Verify artifact API endpoint is called
-        expected_url = f"https://127.0.0.1:8443//rest/artifact/12345"
+        expected_url = "https://127.0.0.1:8443//rest/artifact/12345"
         mock_get.assert_called_with(
             expected_url,
             headers=None,

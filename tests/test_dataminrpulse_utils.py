@@ -691,25 +691,25 @@ class TestProcessAlertData(unittest.TestCase):
     )
     def test_process_alert_data_valid_method(self, name, alert, expected_value):
         """Test the the pass and fail cases of process alert data method."""
-        if "valid_container_valid_artifacts" == name:
+        if name == "valid_container_valid_artifacts":
             self.connector.save_container.return_value = (True, "", 1)
             self.connector.save_artifacts.return_value = (True, "", 1)
             response = self.util._process_alert_data(self.action_result, alert)
             self.assertEqual(response, expected_value)
 
-        if "valid_container_invalid_artifacts" == name:
+        if name == "valid_container_invalid_artifacts":
             self.connector.save_container.return_value = (True, "", 1)
             self.connector.save_artifacts.return_value = (False, "", 1)
             response = self.util._process_alert_data(self.action_result, alert)
             self.assertEqual(response, expected_value)
 
-        if "invalid_container_valid_artifacts" == name:
+        if name == "invalid_container_valid_artifacts":
             self.connector.save_container.return_value = (False, "", 1)
             self.connector.save_artifacts.return_value = (True, "", 1)
             response = self.util._process_alert_data(self.action_result, alert)
             self.assertEqual(response, expected_value)
 
-        if "invalid_container_invalid_artifacts" == name:
+        if name == "invalid_container_invalid_artifacts":
             self.connector.save_container = Mock(return_value=(False, "", 1))
             self.connector.save_artifacts = Mock(return_value=(False, "", 1))
             response = self.util._process_alert_data(self.action_result, alert)

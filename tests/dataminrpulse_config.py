@@ -27,7 +27,6 @@ import encryption_helper
 import requests
 from dotenv import load_dotenv
 
-
 # Load '.env' file to the environment variables.
 load_dotenv()
 

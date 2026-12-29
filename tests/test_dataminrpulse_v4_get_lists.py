@@ -65,7 +65,7 @@ class TestGetListsActionV4(unittest.TestCase):
 
         # Verify v4 API endpoint is called
         mock_get.assert_called_with(
-            f"https://api.dataminr.com/pulse/v1/lists",
+            "https://api.dataminr.com/pulse/v1/lists",
             headers={"Authorization": "Bearer <dummy_token>", "X-Application-Name": "splunk_soar"},
             timeout=consts.DATAMINRPULSE_REQUEST_TIMEOUT,
             params=None,

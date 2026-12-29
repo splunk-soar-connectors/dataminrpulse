@@ -89,7 +89,7 @@ class TestGetAlertsActionV4(unittest.TestCase):
 
         # Verify v4 API endpoint is called
         mock_get.assert_called_with(
-            f"https://api.dataminr.com/pulse/v1/alerts",
+            "https://api.dataminr.com/pulse/v1/alerts",
             timeout=consts.DATAMINRPULSE_REQUEST_TIMEOUT,
             headers=dataminrpulse_config.V4_ACTION_HEADER,
             params={"lists": "4773235", "query": None, "from": None, "to": None, "pageSize": 40},
@@ -131,7 +131,7 @@ class TestGetAlertsActionV4(unittest.TestCase):
         )
 
         mock_get.assert_called_with(
-            f"https://api.dataminr.com/pulse/v1/alerts",
+            "https://api.dataminr.com/pulse/v1/alerts",
             timeout=consts.DATAMINRPULSE_REQUEST_TIMEOUT,
             headers=dataminrpulse_config.V4_ACTION_HEADER,
             params={
@@ -168,7 +168,7 @@ class TestGetAlertsActionV4(unittest.TestCase):
         )
 
         mock_get.assert_called_with(
-            f"https://api.dataminr.com/pulse/v1/alerts",
+            "https://api.dataminr.com/pulse/v1/alerts",
             timeout=consts.DATAMINRPULSE_REQUEST_TIMEOUT,
             headers=dataminrpulse_config.V4_ACTION_HEADER,
             params={"lists": "4773235", "query": None, "from": None, "to": None, "pageSize": 40},
