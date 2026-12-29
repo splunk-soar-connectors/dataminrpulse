@@ -697,17 +697,18 @@ class DataminrPulseUtils:
 
         for key, value in alert.items():
             self._connector.debug_print(f"Adding CEF data to alert artifact for key: {key}")
+            cef_value = value
             try:
                 # Include all key-value pairs as they are without modification
                 if key == "metadata":
                     self._connector.debug_print(f"upating value form dict to list of dict: {key}")
-                    value = [value]
-                cef[key] = value
+                    cef_value = [value]
+                cef[key] = cef_value
             except Exception:
                 self._connector.debug_print(
                     f"Exception occurred for {key} while adding CEF data to alert artifact"
                 )
-                cef[key] = value
+                cef[key] = cef_value
 
         return cef
 
