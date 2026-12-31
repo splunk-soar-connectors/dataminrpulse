@@ -189,7 +189,7 @@ class TestGetAlertDetailsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         assert (ret_val["status"]) == ("failed")
-        self.assertIn("Please use the latest v4 API version", ret_val["result_data"][0]["message"])
+        assert ("Please use the latest v4 API version") in (ret_val["result_data"][0]["message"])
 
         # Verify no API call is made
         mock_get.assert_not_called()
@@ -205,8 +205,8 @@ class TestGetAlertDetailsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         assert (ret_val["status"]) == ("failed")
-        self.assertIn(
-            "Please provide either artifact_id or alert_id", ret_val["result_data"][0]["message"]
+        assert ("Please provide either artifact_id or alert_id") in (
+            ret_val["result_data"][0]["message"]
         )
 
         # Verify no API call is made
@@ -281,7 +281,7 @@ class TestGetAlertDetailsAction(unittest.TestCase):
         alert_data = ret_val["result_data"][0]["data"][0]["data"]["alerts"][0]
         self.assertIsInstance(alert_data["metadata"], list)
         assert (len(alert_data["metadata"])) == 1
-        self.assertIn("cyber", alert_data["metadata"][0])
+        assert ("cyber") in (alert_data["metadata"][0])
 
 
 if __name__ == "__main__":

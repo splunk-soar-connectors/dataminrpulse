@@ -231,9 +231,7 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         assert (ret_val["status"]) == ("failed")
-        self.assertIn(
-            "provide valid value in the 'Alert Type'", ret_val["result_data"][0]["message"]
-        )
+        assert ("provide valid value in the 'Alert Type'") in (ret_val["result_data"][0]["message"])
 
     @patch("dataminrpulse_utils.requests.get")
     def test_on_poll_pagesize_fail(self, mock_get):
@@ -254,4 +252,4 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         assert (ret_val["status"]) == ("failed")
-        self.assertIn("provide a valid non-negative integer", ret_val["result_data"][0]["message"])
+        assert ("provide a valid non-negative integer") in (ret_val["result_data"][0]["message"])

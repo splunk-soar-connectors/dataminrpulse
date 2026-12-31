@@ -436,8 +436,8 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
         assert (response) is None
-        self.assertIn(
-            "Can't process response from server. Status code: 500", self.action_result.get_message()
+        assert ("Can't process response from server. Status code: 500") in (
+            self.action_result.get_message()
         )
 
     def test_process_response_long_message_fail(self):
@@ -451,7 +451,7 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
         assert (response) is None
-        self.assertIn("Error parsing html response", self.action_result.get_message())
+        assert ("Error parsing html response") in (self.action_result.get_message())
 
 
 class TestUseRefreshToken(unittest.TestCase):
