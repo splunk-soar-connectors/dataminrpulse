@@ -102,7 +102,7 @@ class TestGetListsActionV4(unittest.TestCase):
         }
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["status"]) == ("failed")
 
 
 if __name__ == "__main__":

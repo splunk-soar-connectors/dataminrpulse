@@ -100,7 +100,7 @@ class TestValidateIntegerMethod(unittest.TestCase):
         )
 
         self.assertFalse(ret_val)
-        self.assertIsNone(output)
+        assert (output) is None
         self.assertEqual(self.action_result.get_message(), expected_message)
 
 
@@ -318,7 +318,7 @@ class TestProcessHtmlResponse(unittest.TestCase):
         status, value = self.util._process_html_response(self.response, self.action_result)
         self.assertEqual(status, expected_value)
         self.assertEqual(self.action_result.get_message(), expected_message)
-        self.assertIsNone(value)
+        assert (value) is None
 
     def test_process_response_html_fail(self):
         """Test the _process_response for html response."""
@@ -331,7 +331,7 @@ class TestProcessHtmlResponse(unittest.TestCase):
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
+        assert (response) is None
 
 
 class TestProcessJsonResponse(unittest.TestCase):
@@ -411,8 +411,8 @@ class TestGeneralCases(unittest.TestCase):
             "/endpoint", self.action_result, method="invalid_method"
         )
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
-        self.assertEqual(self.action_result.get_message(), "Invalid method: invalid_method")
+        assert (response) is None
+        assert (self.action_result.get_message()) == ("Invalid method: invalid_method")
 
     @patch("dataminrpulse_utils.requests.get")
     def test_make_rest_call_throw_exception(self, mock_get):
@@ -421,10 +421,9 @@ class TestGeneralCases(unittest.TestCase):
 
         ret_val, response = self.util._make_rest_call("/endpoint", self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
-        self.assertEqual(
-            self.action_result.get_message(),
-            "Error connecting to server. Details: Error code: error code. Error message: error message",
+        assert (response) is None
+        assert (self.action_result.get_message()) == (
+            "Error connecting to server. Details: Error code: error code. Error message: error message"
         )
 
     def test_process_response_unknown_fail(self):
@@ -436,7 +435,7 @@ class TestGeneralCases(unittest.TestCase):
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
+        assert (response) is None
         self.assertIn(
             "Can't process response from server. Status code: 500", self.action_result.get_message()
         )
@@ -451,7 +450,7 @@ class TestGeneralCases(unittest.TestCase):
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
+        assert (response) is None
         self.assertIn("Error parsing html response", self.action_result.get_message())
 
 
@@ -583,7 +582,7 @@ class TestAddListValueToCEF(unittest.TestCase):
     def test_add_list_value_to_cef_method(self, case_name, cef, key, value):
         """Test the pass and fail cases of add list value to CEF method."""
         response = self.util._add_list_value_to_cef(cef, key, value)
-        self.assertIsNone(response)
+        assert (response) is None
 
 
 class TestExtractCyberValues(unittest.TestCase):

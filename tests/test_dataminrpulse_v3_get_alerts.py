@@ -196,10 +196,9 @@ class TestGetAlertsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            "Please provide either valid 'list names' in asset configuration parameter or 'query' in action parameter",
+        assert (ret_val["status"]) == ("failed")
+        assert (ret_val["result_data"][0]["message"]) == (
+            "Please provide either valid 'list names' in asset configuration parameter or 'query' in action parameter"
         )
 
     @patch("dataminrpulse_utils.requests.get")
@@ -536,10 +535,9 @@ class TestGetAlertsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            "Error from server. Please provide a valid non-negative integer value in the 'Max Alerts' parameter",
+        assert (ret_val["status"]) == ("failed")
+        assert (ret_val["result_data"][0]["message"]) == (
+            "Error from server. Please provide a valid non-negative integer value in the 'Max Alerts' parameter"
         )
 
     @patch("dataminrpulse_utils.requests.get")
@@ -556,10 +554,9 @@ class TestGetAlertsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            "Please provide either 'list id' or 'query' action parameter",
+        assert (ret_val["status"]) == ("failed")
+        assert (ret_val["result_data"][0]["message"]) == (
+            "Please provide either 'list id' or 'query' action parameter"
         )
 
     @patch("dataminrpulse_utils.requests.get")
@@ -596,10 +593,9 @@ class TestGetAlertsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            "Error from server. Error message: Only one of 'from' and 'to' can be present",
+        assert (ret_val["status"]) == ("failed")
+        assert (ret_val["result_data"][0]["message"]) == (
+            "Error from server. Error message: Only one of 'from' and 'to' can be present"
         )
 
     @patch("dataminrpulse_utils.requests.get")
@@ -622,10 +618,9 @@ class TestGetAlertsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            'Error from server. Error message: Unable to decode "from" cursor, invalid format',
+        assert (ret_val["status"]) == ("failed")
+        assert (ret_val["result_data"][0]["message"]) == (
+            'Error from server. Error message: Unable to decode "from" cursor, invalid format'
         )
 
     @patch("dataminrpulse_utils.requests.get")
@@ -648,8 +643,7 @@ class TestGetAlertsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            'Error from server. Error message: Unable to decode "to" cursor, invalid format',
+        assert (ret_val["status"]) == ("failed")
+        assert (ret_val["result_data"][0]["message"]) == (
+            'Error from server. Error message: Unable to decode "to" cursor, invalid format'
         )

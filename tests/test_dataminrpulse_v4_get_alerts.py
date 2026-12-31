@@ -192,7 +192,7 @@ class TestGetAlertsActionV4(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["status"]) == ("failed")
 
     @patch("dataminrpulse_utils.requests.get")
     def test_get_alerts_v4_fail_bad_request(self, mock_get):
@@ -211,7 +211,7 @@ class TestGetAlertsActionV4(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["status"]) == ("failed")
 
     @patch("dataminrpulse_utils.requests.get")
     def test_get_alerts_v4_empty_response(self, mock_get):

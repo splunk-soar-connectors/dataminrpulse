@@ -86,12 +86,11 @@ class TestGetAlertDetailsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Successfully fetched alert details")
-        self.assertEqual(len(ret_val["result_data"][0]["data"]), 1)
-        self.assertEqual(
-            ret_val["result_data"][0]["data"][0]["data"]["alerts"][0]["alertId"],
-            "1986897266-1757488294202-3",
+        assert (ret_val["status"]) == ("success")
+        assert (ret_val["result_data"][0]["message"]) == ("Successfully fetched alert details")
+        assert (len(ret_val["result_data"][0]["data"])) == 1
+        assert (ret_val["result_data"][0]["data"][0]["data"]["alerts"][0]["alertId"]) == (
+            "1986897266-1757488294202-3"
         )
 
     @patch("dataminrpulse_utils.requests.get")
@@ -189,7 +188,7 @@ class TestGetAlertDetailsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["status"]) == ("failed")
         self.assertIn("Please use the latest v4 API version", ret_val["result_data"][0]["message"])
 
         # Verify no API call is made
@@ -205,7 +204,7 @@ class TestGetAlertDetailsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["status"]) == ("failed")
         self.assertIn(
             "Please provide either artifact_id or alert_id", ret_val["result_data"][0]["message"]
         )
@@ -230,7 +229,7 @@ class TestGetAlertDetailsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["status"]) == ("failed")
 
     @patch("dataminrpulse_utils.requests.get")
     def test_get_alert_details_server_error_fail(self, mock_get):
@@ -249,7 +248,7 @@ class TestGetAlertDetailsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["status"]) == ("failed")
 
     @patch("dataminrpulse_utils.requests.get")
     def test_get_alert_details_with_metadata_transformation(self, mock_get):
@@ -276,12 +275,12 @@ class TestGetAlertDetailsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
+        assert (ret_val["status"]) == ("success")
 
         # Verify metadata is transformed to list
         alert_data = ret_val["result_data"][0]["data"][0]["data"]["alerts"][0]
         self.assertIsInstance(alert_data["metadata"], list)
-        self.assertEqual(len(alert_data["metadata"]), 1)
+        assert (len(alert_data["metadata"])) == 1
         self.assertIn("cyber", alert_data["metadata"][0])
 
 
