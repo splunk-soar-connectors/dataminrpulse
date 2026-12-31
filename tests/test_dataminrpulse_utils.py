@@ -211,7 +211,7 @@ class TestEncryptionMethod(unittest.TestCase):
                 }
             }
         )
-        self.assertEqual(output, {})
+        assert (output) == ({})
 
     @patch("dataminrpulse_utils.encryption_helper.decrypt")
     def test_decrypt_state_fail(self, mock_decrypt):
@@ -227,7 +227,7 @@ class TestEncryptionMethod(unittest.TestCase):
                 }
             }
         )
-        self.assertEqual(output, {})
+        assert (output) == ({})
 
 
 class TestGetErrorMessageFromException(unittest.TestCase):
