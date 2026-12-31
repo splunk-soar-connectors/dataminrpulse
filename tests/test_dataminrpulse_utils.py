@@ -42,7 +42,7 @@ class TestRetValClass(unittest.TestCase):
             ["two_value", [True, {"key": "value"}], (True, {"key": "value"})],
         ]
     )
-    def test_ret_val_pass(self, _, input_val, expected):
+    def test_ret_val_pass(self, case_name, input_val, expected):
         """Tests the valid cases for the ret_val class."""
         output = RetVal(*input_val)
         self.assertEqual(output, expected)
@@ -65,7 +65,7 @@ class TestValidateIntegerMethod(unittest.TestCase):
             ["integer", "10", 10, ""],
         ]
     )
-    def test_validate_integer_pass(self, _, input_value, expected_value, expected_message):
+    def test_validate_integer_pass(self, case_name, input_value, expected_value, expected_message):
         """Test the valid cases for the validate integer method."""
         ret_val, output = self.util._validate_integer(self.action_result, input_value, "page", True)
 
@@ -93,7 +93,7 @@ class TestValidateIntegerMethod(unittest.TestCase):
             ],
         ]
     )
-    def test_validate_integer_fail(self, _, input_value, expected_message):
+    def test_validate_integer_fail(self, case_name, input_value, expected_message):
         """Test the failed cases for the validate integer method."""
         ret_val, output = self.util._validate_integer(
             self.action_result, input_value, "page", False
@@ -257,7 +257,7 @@ class TestGetErrorMessageFromException(unittest.TestCase):
             ],
         ]
     )
-    def test_get_error_message_from_exception(self, _, input_value, expected_message):
+    def test_get_error_message_from_exception(self, case_name, input_value, expected_message):
         """Test the pass and fail cases of get error message from exception method."""
         error_text = self.util._get_error_message_from_exception(input_value)
         self.assertEqual(error_text, expected_message)
@@ -277,7 +277,7 @@ class TestProcessEmptyResponse(unittest.TestCase):
         return super().setUp()
 
     @parameterized.expand([["success_code", 200, True, {}], ["error_code", 401, False, None]])
-    def test_process_empty_response(self, _, mock_code, expected_status, expected_value):
+    def test_process_empty_response(self, case_name, mock_code, expected_status, expected_value):
         """Test the pass and fail cases of process empty response method."""
         self.response.status_code = mock_code
         status, value = self.util._process_empty_response(self.response, self.action_result)
@@ -308,7 +308,9 @@ class TestProcessHtmlResponse(unittest.TestCase):
             ],
         ]
     )
-    def test_process_html_response(self, _, response_value, expected_value, expected_message):
+    def test_process_html_response(
+        self, case_name, response_value, expected_value, expected_message
+    ):
         """Test the pass and fail cases of process html response method."""
         if response_value:
             self.response.text = response_value
@@ -502,7 +504,7 @@ class TestGetListId(unittest.TestCase):
             ["get_list_id_invalid", "dummy_list", None],
         ]
     )
-    def test_get_list_id_method(self, _, list_names, expected_value):
+    def test_get_list_id_method(self, case_name, list_names, expected_value):
         """Test the pass and fail cases of get list id method."""
         self.util._connector.config["list_names"] = list_names
         response = self.util._get_list_id(self.action_result)
@@ -527,7 +529,7 @@ class TestEpochToUTC(unittest.TestCase):
             ["epoch_to_utc", -777, "1969-12-31 23:59:59 UTC"],
         ]
     )
-    def test_epoch_to_utc_method(self, _, parameter, expected_value):
+    def test_epoch_to_utc_method(self, case_name, parameter, expected_value):
         """Test the pass and fail cases of epoh to UTC method."""
         response = self.util._epoch_to_utc(parameter)
         self.assertEqual(response, expected_value)
@@ -552,7 +554,7 @@ class TestAddCEF(unittest.TestCase):
             ["epoch_to_utc", {}, {}],
         ]
     )
-    def test_add_cef_method(self, _, alert, expected_value):
+    def test_add_cef_method(self, case_name, alert, expected_value):
         """Test the pass and fail cases of add CEF method."""
         dataminrpulse_config.ALERT_DATA_CEF.update(
             {"alertId": dataminrpulse_config.ALERT_DATA.get("alertId")}
@@ -578,7 +580,7 @@ class TestAddListValueToCEF(unittest.TestCase):
             ["add_cef", {}, "", ""],
         ]
     )
-    def test_add_list_value_to_cef_method(self, _, cef, key, value):
+    def test_add_list_value_to_cef_method(self, case_name, cef, key, value):
         """Test the pass and fail cases of add list value to CEF method."""
         response = self.util._add_list_value_to_cef(cef, key, value)
         self.assertIsNone(response)
@@ -633,7 +635,7 @@ class TestExtractCyberValues(unittest.TestCase):
             ("extract_empty", {}, "addresses", []),
         ]
     )
-    def test_extract_cyber_values_method(self, _, file_data, key, expected_value):
+    def test_extract_cyber_values_method(self, case_name, file_data, key, expected_value):
         """Test the the pass and fail cases of extract cyber values method."""
         response = self.util._extract_cyber_values(file_data, key)
         self.assertEqual(response, expected_value)
