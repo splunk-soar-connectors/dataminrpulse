@@ -4,7 +4,7 @@ Publisher: Dataminr <br>
 Connector Version: 2.1.2 <br>
 Product Vendor: Dataminr <br>
 Product Name: Dataminr Pulse <br>
-Minimum Product Version: 6.4.0
+Minimum Product Version: 7.0.0
 
 Pulse's AI-powered real-time intelligence integrates into Splunk SOAR workflows for faster detection and response
 

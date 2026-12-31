@@ -7,7 +7,7 @@
     "logo": "logo_dataminrpulse.svg",
     "logo_dark": "logo_dataminrpulse_dark.svg",
     "product_name": "Dataminr Pulse",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "Dataminr",
     "license": "Copyright (c) 2023-2026 Dataminr",
@@ -15,7 +15,7 @@
     "utctime_updated": "2026-08-04T00:09:54.460277Z",
     "package_name": "phantom_dataminrpulse",
     "main_module": "dataminrpulse_connector.py",
-    "min_phantom_version": "6.4.0",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": false,
     "latest_tested_versions": [
         "March 06, 2026, Dataminr Pulse, API v3 v4"
@@ -2051,9 +2051,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }
