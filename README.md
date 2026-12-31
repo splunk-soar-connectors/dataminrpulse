@@ -1,7 +1,7 @@
 # Dataminr Pulse for Splunk SOAR
 
 Publisher: Dataminr <br>
-Connector Version: 2.1.2 <br>
+Connector Version: 2.1.3 <br>
 Product Vendor: Dataminr <br>
 Product Name: Dataminr Pulse <br>
 Minimum Product Version: 7.0.0
