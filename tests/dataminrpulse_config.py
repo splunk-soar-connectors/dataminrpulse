@@ -1,4 +1,4 @@
-# File: dataminrpulse_config.py
+# This source file is dataminrpulse_config.py.
 #
 # Copyright (c) 2023-2026 Dataminr
 #

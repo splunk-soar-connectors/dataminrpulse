@@ -1,4 +1,4 @@
-# File: dataminrpulse_test_connectivity.py
+# This source file is dataminrpulse_test_connectivity.py.
 #
 # Copyright (c) 2023-2026 Dataminr
 #

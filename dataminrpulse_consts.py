@@ -1,4 +1,4 @@
-# File: dataminrpulse_consts.py
+# This source file is dataminrpulse_consts.py.
 #
 # Copyright (c) 2023-2026 Dataminr
 #

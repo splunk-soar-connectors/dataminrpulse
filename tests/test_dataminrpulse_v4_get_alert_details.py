@@ -1,4 +1,4 @@
-# File: test_dataminrpulse_get_alert_details.py
+# This source file is test_dataminrpulse_get_alert_details.py.
 #
 # Copyright (c) 2023-2026 Dataminr
 #

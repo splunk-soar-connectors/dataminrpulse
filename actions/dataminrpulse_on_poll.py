@@ -1,4 +1,4 @@
-# File: dataminrpulse_on_poll.py
+# This source file is dataminrpulse_on_poll.py.
 #
 # Copyright (c) 2023-2026 Dataminr
 #

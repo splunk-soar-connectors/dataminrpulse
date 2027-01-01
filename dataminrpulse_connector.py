@@ -1,4 +1,4 @@
-# File: dataminrpulse_connector.py
+# This source file is dataminrpulse_connector.py.
 #
 # Copyright (c) 2023-2026 Dataminr
 #
