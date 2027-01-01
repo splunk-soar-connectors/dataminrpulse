@@ -97,7 +97,7 @@ class TestOnPollActionV4(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_data"][0]["status"], "success")
+        assert ret_val["result_data"][0]["status"] == "success"
 
     @unittest.skipIf(requests_mock is None, "requests_mock not available")
     @requests_mock.Mocker(real_http=True)
@@ -141,7 +141,7 @@ class TestOnPollActionV4(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_data"][0]["status"], "success")
+        assert ret_val["result_data"][0]["status"] == "success"
 
     @unittest.skipIf(requests_mock is None, "requests_mock not available")
     @requests_mock.Mocker(real_http=True)
@@ -184,7 +184,7 @@ class TestOnPollActionV4(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_data"][0]["status"], "success")
+        assert ret_val["result_data"][0]["status"] == "success"
 
     @unittest.skipIf(requests_mock is None, "requests_mock not available")
     @requests_mock.Mocker(real_http=True)
@@ -202,7 +202,7 @@ class TestOnPollActionV4(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_data"][0]["status"], "failed")
+        assert ret_val["result_data"][0]["status"] == "failed"
 
 
 if __name__ == "__main__":

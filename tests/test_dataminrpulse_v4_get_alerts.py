@@ -82,10 +82,8 @@ class TestGetAlertsActionV4(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v4, Total alerts: 1"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v4, Total alerts: 1"
 
         # Verify v4 API endpoint is called
         mock_get.assert_called_with(
@@ -125,10 +123,8 @@ class TestGetAlertsActionV4(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v4, Total alerts: 1"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v4, Total alerts: 1"
 
         mock_get.assert_called_with(
             "https://api.dataminr.com/pulse/v1/alerts",
@@ -162,10 +158,8 @@ class TestGetAlertsActionV4(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v4, Total alerts: 0"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v4, Total alerts: 0"
 
         mock_get.assert_called_with(
             "https://api.dataminr.com/pulse/v1/alerts",
@@ -231,10 +225,8 @@ class TestGetAlertsActionV4(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v4, Total alerts: 0"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v4, Total alerts: 0"
 
 
 if __name__ == "__main__":

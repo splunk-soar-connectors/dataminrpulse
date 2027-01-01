@@ -45,7 +45,7 @@ class TestRetValClass(unittest.TestCase):
     def test_ret_val_pass(self, case_name, input_val, expected):
         """Tests the valid cases for the ret_val class."""
         output = RetVal(*input_val)
-        self.assertEqual(output, expected)
+        assert output == expected
 
 
 class TestValidateIntegerMethod(unittest.TestCase):
@@ -69,9 +69,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
         """Test the valid cases for the validate integer method."""
         ret_val, output = self.util._validate_integer(self.action_result, input_value, "page", True)
 
-        self.assertTrue(ret_val)
-        self.assertEqual(output, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert ret_val
+        assert output == expected_value
+        assert self.action_result.get_message() == expected_message
 
     @parameterized.expand(
         [
@@ -99,9 +99,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
             self.action_result, input_value, "page", False
         )
 
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (output) is None
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert self.action_result.get_message() == expected_message
 
 
 class TestEncryptionMethod(unittest.TestCase):
@@ -150,15 +150,15 @@ class TestEncryptionMethod(unittest.TestCase):
         if "token1" in name:
             # Check that the encrypted token starts with 'salt:' and contains the expected structure
             encrypted_token = output.get("token", {}).get("dmaToken", "")
-            self.assertTrue(encrypted_token.startswith("salt:"))
-            self.assertIn(":aes-256-gcm:", encrypted_token)
+            assert encrypted_token.startswith("salt:")
+            assert ":aes-256-gcm:" in encrypted_token
         elif "token2" in name:
             # Check that the encrypted refresh token starts with 'salt:' and contains the expected structure
             encrypted_refresh_token = output.get("token", {}).get("refreshToken", "")
-            self.assertTrue(encrypted_refresh_token.startswith("salt:"))
-            self.assertIn(":aes-256-gcm:", encrypted_refresh_token)
+            assert encrypted_refresh_token.startswith("salt:")
+            assert ":aes-256-gcm:" in encrypted_refresh_token
         else:
-            self.assertEqual(output.get("token", {}), expected_value)
+            assert output.get("token", {}) == expected_value
 
     @parameterized.expand(
         [
@@ -191,11 +191,11 @@ class TestEncryptionMethod(unittest.TestCase):
         """Test the pass cases for the decrypt state method."""
         output = self.util._decrypt_state(input_value)
         if "token1" in name:
-            self.assertEqual(output.get("token", {}).get("dmaToken", ""), expected_value)
+            assert output.get("token", {}).get("dmaToken", "") == expected_value
         elif "token2" in name:
-            self.assertEqual(output.get("token", {}).get("refreshToken", ""), expected_value)
+            assert output.get("token", {}).get("refreshToken", "") == expected_value
         else:
-            self.assertEqual(output.get("token", {}), expected_value)
+            assert output.get("token", {}) == expected_value
 
     @patch("dataminrpulse_utils.encryption_helper.encrypt")
     def test_encrypt_state_fail(self, mock_encrypt):
@@ -260,7 +260,7 @@ class TestGetErrorMessageFromException(unittest.TestCase):
     def test_get_error_message_from_exception(self, case_name, input_value, expected_message):
         """Test the pass and fail cases of get error message from exception method."""
         error_text = self.util._get_error_message_from_exception(input_value)
-        self.assertEqual(error_text, expected_message)
+        assert error_text == expected_message
 
 
 class TestProcessEmptyResponse(unittest.TestCase):
@@ -281,8 +281,8 @@ class TestProcessEmptyResponse(unittest.TestCase):
         """Test the pass and fail cases of process empty response method."""
         self.response.status_code = mock_code
         status, value = self.util._process_empty_response(self.response, self.action_result)
-        self.assertEqual(status, expected_status)
-        self.assertEqual(value, expected_value)
+        assert status == expected_status
+        assert value == expected_value
 
 
 class TestProcessHtmlResponse(unittest.TestCase):
@@ -316,8 +316,8 @@ class TestProcessHtmlResponse(unittest.TestCase):
             self.response.text = response_value
         self.response.status_code = 500
         status, value = self.util._process_html_response(self.response, self.action_result)
-        self.assertEqual(status, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert status == expected_value
+        assert self.action_result.get_message() == expected_message
         assert (value) is None
 
     def test_process_response_html_fail(self):
@@ -330,7 +330,7 @@ class TestProcessHtmlResponse(unittest.TestCase):
         response_obj.headers = {"Content-Type": "text/html; charset=utf-8"}
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
 
 
@@ -389,8 +389,8 @@ class TestProcessJsonResponse(unittest.TestCase):
             self.util._get_token = False
             self.response.json.return_value = mock_response
         status, value = self.util._process_json_response(self.response, self.action_result)
-        self.assertEqual(status, expected_status)
-        self.assertEqual(value, expected_value)
+        assert status == expected_status
+        assert value == expected_value
 
 
 class TestGeneralCases(unittest.TestCase):
@@ -410,7 +410,7 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util._make_rest_call(
             "/endpoint", self.action_result, method="invalid_method"
         )
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert (self.action_result.get_message()) == ("Invalid method: invalid_method")
 
@@ -420,7 +420,7 @@ class TestGeneralCases(unittest.TestCase):
         mock_get.side_effect = Exception("error code", "error message")
 
         ret_val, response = self.util._make_rest_call("/endpoint", self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert (self.action_result.get_message()) == (
             "Error connecting to server. Details: Error code: error code. Error message: error message"
@@ -434,7 +434,7 @@ class TestGeneralCases(unittest.TestCase):
         response_obj.headers = {}
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert ("Can't process response from server. Status code: 500") in (
             self.action_result.get_message()
@@ -449,7 +449,7 @@ class TestGeneralCases(unittest.TestCase):
         response_obj.headers = {}
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert ("Error parsing html response") in (self.action_result.get_message())
 
@@ -479,7 +479,7 @@ class TestUseRefreshToken(unittest.TestCase):
         dataminrpulse_config.set_state_file(dmaToken=True)
 
         ret_val = self.util._use_refresh_token()
-        self.assertEqual(ret_val, expected_value)
+        assert ret_val == expected_value
 
 
 class TestGetListId(unittest.TestCase):
@@ -507,7 +507,7 @@ class TestGetListId(unittest.TestCase):
         """Test the pass and fail cases of get list id method."""
         self.util._connector.config["list_names"] = list_names
         response = self.util._get_list_id(self.action_result)
-        self.assertEqual(response, expected_value)
+        assert response == expected_value
 
 
 class TestEpochToUTC(unittest.TestCase):
@@ -531,7 +531,7 @@ class TestEpochToUTC(unittest.TestCase):
     def test_epoch_to_utc_method(self, case_name, parameter, expected_value):
         """Test the pass and fail cases of epoh to UTC method."""
         response = self.util._epoch_to_utc(parameter)
-        self.assertEqual(response, expected_value)
+        assert response == expected_value
 
 
 class TestAddCEF(unittest.TestCase):
@@ -559,7 +559,7 @@ class TestAddCEF(unittest.TestCase):
             {"alertId": dataminrpulse_config.ALERT_DATA.get("alertId")}
         )
         response = self.util._add_cef(alert)
-        self.assertEqual(response, expected_value)
+        assert response == expected_value
 
 
 class TestAddListValueToCEF(unittest.TestCase):
@@ -637,7 +637,7 @@ class TestExtractCyberValues(unittest.TestCase):
     def test_extract_cyber_values_method(self, case_name, file_data, key, expected_value):
         """Test the the pass and fail cases of extract cyber values method."""
         response = self.util._extract_cyber_values(file_data, key)
-        self.assertEqual(response, expected_value)
+        assert response == expected_value
 
 
 class TestCreateAlertArtifacts(unittest.TestCase):
@@ -663,11 +663,11 @@ class TestCreateAlertArtifacts(unittest.TestCase):
         response = self.util._create_alert_artifacts(container_id, alert)
 
         if "create_ip_hash_artifacts" in name:
-            self.assertIn("Addresses Artifact", response[0]["name"])
-            self.assertIn("Hashes Artifact", response[1]["name"])
+            assert "Addresses Artifact" in response[0]["name"]
+            assert "Hashes Artifact" in response[1]["name"]
 
         if "create_alert_artifacts" in name:
-            self.assertIn("Alert Artifact", response[0]["name"])
+            assert "Alert Artifact" in response[0]["name"]
 
 
 class TestProcessAlertData(unittest.TestCase):
@@ -696,22 +696,22 @@ class TestProcessAlertData(unittest.TestCase):
             self.connector.save_container.return_value = (True, "", 1)
             self.connector.save_artifacts.return_value = (True, "", 1)
             response = self.util._process_alert_data(self.action_result, alert)
-            self.assertEqual(response, expected_value)
+            assert response == expected_value
 
         if name == "valid_container_invalid_artifacts":
             self.connector.save_container.return_value = (True, "", 1)
             self.connector.save_artifacts.return_value = (False, "", 1)
             response = self.util._process_alert_data(self.action_result, alert)
-            self.assertEqual(response, expected_value)
+            assert response == expected_value
 
         if name == "invalid_container_valid_artifacts":
             self.connector.save_container.return_value = (False, "", 1)
             self.connector.save_artifacts.return_value = (True, "", 1)
             response = self.util._process_alert_data(self.action_result, alert)
-            self.assertEqual(response, expected_value)
+            assert response == expected_value
 
         if name == "invalid_container_invalid_artifacts":
             self.connector.save_container = Mock(return_value=(False, "", 1))
             self.connector.save_artifacts = Mock(return_value=(False, "", 1))
             response = self.util._process_alert_data(self.action_result, alert)
-            self.assertEqual(response, expected_value)
+            assert response == expected_value

@@ -108,7 +108,7 @@ class TestGetAlertDetailsAction(unittest.TestCase):
         self.connector._handle_action(json.dumps(self.test_json), None)
 
         request_url = mock_get.call_args.args[0]
-        self.assertTrue(request_url.endswith("/pulse/v1/alerts/..%2Flists%3F"))
+        assert request_url.endswith("/pulse/v1/alerts/..%2Flists%3F")
 
     def test_get_alert_details_rejects_exact_dot_segments(self):
         """Test that path-significant dot segments cannot become alert resources."""
@@ -127,7 +127,7 @@ class TestGetAlertDetailsAction(unittest.TestCase):
         ):
             with self.subTest(alert_id=alert_id):
                 endpoint = GetAlertDetailsAction._build_alert_endpoint(alert_id)
-                self.assertEqual(endpoint, f"/pulse/v1/alerts/{expected_suffix}")
+                assert endpoint == f"/pulse/v1/alerts/{expected_suffix}"
 
     @patch("dataminrpulse_utils.requests.get")
     def test_get_alert_details_with_artifact_id_pass(self, mock_get):
@@ -164,9 +164,9 @@ class TestGetAlertDetailsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Successfully fetched alert details")
-        self.assertEqual(ret_val["result_data"][0]["data"][0]["alertId"], "test-artifact-alert-id")
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Successfully fetched alert details"
+        assert ret_val["result_data"][0]["data"][0]["alertId"] == "test-artifact-alert-id"
 
         # Verify artifact API endpoint is called
         expected_url = "https://127.0.0.1:8443//rest/artifact/12345"
@@ -279,7 +279,7 @@ class TestGetAlertDetailsAction(unittest.TestCase):
 
         # Verify metadata is transformed to list
         alert_data = ret_val["result_data"][0]["data"][0]["data"]["alerts"][0]
-        self.assertIsInstance(alert_data["metadata"], list)
+        assert isinstance(alert_data["metadata"], list)
         assert (len(alert_data["metadata"])) == 1
         assert ("cyber") in (alert_data["metadata"][0])
 

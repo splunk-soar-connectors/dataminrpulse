@@ -63,10 +63,8 @@ class TestGetAlertsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v3, Total alerts: 1"
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -105,8 +103,8 @@ class TestGetAlertsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertIn("Error code: 102", ret_val["result_data"][0]["message"])
+        assert ret_val["status"] == "failed"
+        assert "Error code: 102" in ret_val["result_data"][0]["message"]
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -145,10 +143,8 @@ class TestGetAlertsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v3, Total alerts: 1"
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -236,10 +232,8 @@ class TestGetAlertsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 0"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v3, Total alerts: 0"
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -293,10 +287,8 @@ class TestGetAlertsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 0"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v3, Total alerts: 0"
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -335,10 +327,8 @@ class TestGetAlertsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v3, Total alerts: 1"
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -387,10 +377,8 @@ class TestGetAlertsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v3, Total alerts: 1"
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -443,10 +431,8 @@ class TestGetAlertsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 1"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v3, Total alerts: 1"
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -493,10 +479,8 @@ class TestGetAlertsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v3, Total alerts: 0"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v3, Total alerts: 0"
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",

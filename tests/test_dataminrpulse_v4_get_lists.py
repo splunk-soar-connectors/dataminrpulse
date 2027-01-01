@@ -58,10 +58,8 @@ class TestGetListsActionV4(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v4, Total watchlists: 0"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v4, Total watchlists: 0"
 
         # Verify v4 API endpoint is called
         mock_get.assert_called_with(
@@ -83,10 +81,8 @@ class TestGetListsActionV4(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "Api version used: v4, Total watchlists: 0"
-        )
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Api version used: v4, Total watchlists: 0"
 
     @patch("dataminrpulse_utils.requests.get")
     def test_get_lists_v4_fail_unauthorized(self, mock_get):

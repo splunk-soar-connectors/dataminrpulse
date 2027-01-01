@@ -59,9 +59,9 @@ class TestConnectivityAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 1
+        assert ret_val["status"] == "success"
 
         mock_post.assert_called_with(
             "https://gateway.dataminr.com/auth/2/token",
@@ -86,9 +86,9 @@ class TestConnectivityAction(unittest.TestCase):
         }
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
 
         mock_post.assert_called_with(
             "https://gateway.dataminr.com/auth/2/token",
@@ -117,9 +117,9 @@ class TestConnectivityAction(unittest.TestCase):
         )
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
 
         dataminrpulse_config.TOKEN_DATA["client_secret"] = dataminrpulse_config.CLIENT_DUMMY_ACTUAL
         mock_post.assert_called_with(
@@ -148,9 +148,9 @@ class TestConnectivityAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
 
         dataminrpulse_config.TOKEN_DATA["client_id"] = dataminrpulse_config.CLIENT_DUMMY_ACTUAL
         mock_post.assert_called_with(

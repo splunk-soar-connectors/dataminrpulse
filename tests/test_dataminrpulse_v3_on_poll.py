@@ -78,9 +78,9 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_data"][0]["status"], "success")
-        self.assertEqual(ret_val["result_summary"]["containers_successful"], 1)
-        self.assertEqual(ret_val["result_summary"]["artifacts_successful"], 4)
+        assert ret_val["result_data"][0]["status"] == "success"
+        assert ret_val["result_summary"]["containers_successful"] == 1
+        assert ret_val["result_summary"]["artifacts_successful"] == 4
 
     @requests_mock.Mocker(real_http=True)
     def test_on_poll_query_pass(self, mock_get):
@@ -111,9 +111,9 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_data"][0]["status"], "success")
-        self.assertEqual(ret_val["result_summary"]["containers_successful"], 1)
-        self.assertEqual(ret_val["result_summary"]["artifacts_successful"], 4)
+        assert ret_val["result_data"][0]["status"] == "success"
+        assert ret_val["result_summary"]["containers_successful"] == 1
+        assert ret_val["result_summary"]["artifacts_successful"] == 4
 
     @requests_mock.Mocker(real_http=True)
     def test_on_poll_listnames_pass(self, mock_get):
@@ -142,9 +142,9 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_data"][0]["status"], "success")
-        self.assertEqual(ret_val["result_summary"]["containers_successful"], 0)
-        self.assertEqual(ret_val["result_summary"]["artifacts_successful"], 0)
+        assert ret_val["result_data"][0]["status"] == "success"
+        assert ret_val["result_summary"]["containers_successful"] == 0
+        assert ret_val["result_summary"]["artifacts_successful"] == 0
 
     @patch("dataminrpulse_utils.requests.get")
     def test_on_poll_fail(self, mock_get):
@@ -166,8 +166,8 @@ class TestOnPollAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertIn("Error code: 102", ret_val["result_data"][0]["message"])
+        assert ret_val["status"] == "failed"
+        assert "Error code: 102" in ret_val["result_data"][0]["message"]
 
         mock_get.assert_called_with(
             f"https://gateway.dataminr.com{consts.DATAMINRPULSE_GET_ALERTS}",
@@ -200,9 +200,9 @@ class TestOnPollAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertIn(
-            "provide either valid 'list names' or 'query'", ret_val["result_data"][0]["message"]
+        assert ret_val["status"] == "failed"
+        assert (
+            "provide either valid 'list names' or 'query'" in ret_val["result_data"][0]["message"]
         )
 
     @patch("dataminrpulse_utils.requests.get")
